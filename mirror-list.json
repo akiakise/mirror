@@ -19,7 +19,9 @@
   },
   "scoop": {
     "chatgpt": {
-      "bucket": "extras"
+      "bucket": "extras",
+      "version": "26.1120.6357.0",
+      "state": "de9b79f1be4eabdc57996aa37b6a5fb039ba324118e1d807a84f530d1d4058b2"
     }
   }
 }
