@@ -7,9 +7,10 @@ import sys
 
 from sync_casks import (
     MIRROR_LIST,
-    MIRROR_TAG_PREFIX,
+    PACKAGE_TYPES,
     ROOT,
-    VERSIONED_TAG,
+    TAG_PREFIXES,
+    VERSIONED_TAGS,
     ProgressLog,
     UTC_PLUS_8,
     cask_versions,
@@ -17,13 +18,14 @@ from sync_casks import (
     github_api,
     read_mirror_list,
     read_release,
-    release_links,
+    read_scoop_manifest,
+    referenced_tags,
     release_tag,
 )
 
 
 RETENTION_DAYS = 7
-LEGACY_TAG = re.compile(rf"{MIRROR_TAG_PREFIX}[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}")
+LEGACY_TAG = re.compile(rf"{TAG_PREFIXES['homebrew']}[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}")
 RELEASES_QUERY = """
 query($owner: String!, $name: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
@@ -38,15 +40,25 @@ query($owner: String!, $name: String!, $endCursor: String) {
 
 def protected_tags(repo):
     catalog = read_mirror_list(ROOT / MIRROR_LIST)
-    sources = {path: path.read_text(encoding="utf-8") for path in (ROOT / "Casks").rglob("*.rb")}
-    protected = {tag for source in sources.values() for _, tag in release_links(repo, source)}
-    for token, entry in catalog.items():
-        version = entry.get("version")
-        source = sources.get(ROOT / "Casks" / f"{token}.rb", "")
-        if version not in cask_versions(source):
-            raise ValueError(f"{token}：清单主版本与默认分支 cask 定义不一致，停止清理")
-        if version != "latest":
-            protected.add(release_tag(token, version))
+    protected = set()
+    for kind, (_, directory, suffix) in PACKAGE_TYPES.items():
+        root = ROOT / directory
+        versions = {}
+        for path in root.rglob(f"*{suffix}"):
+            source = path.read_text(encoding="utf-8")
+            if kind == "homebrew":
+                versions[path] = cask_versions(source)
+            else:
+                manifest = read_scoop_manifest(path.stem, source)
+                versions[path] = {manifest["version"]}
+                source = json.dumps(manifest, ensure_ascii=False)
+            protected.update(referenced_tags(repo, source))
+        for token, entry in catalog[kind].items():
+            version = entry.get("version")
+            if version not in versions.get(root / f"{token}{suffix}", ()):
+                raise ValueError(f"{kind}/{token}：清单主版本与默认分支包定义不一致，停止清理")
+            if version != "latest":
+                protected.add(release_tag(kind, token, version))
     return protected
 
 
@@ -68,7 +80,7 @@ def listed_releases(progress, repo):
 
 def is_expired(release, cutoff, protected):
     tag = release["tagName"]
-    if tag in protected or release["isDraft"] is not False or not (LEGACY_TAG.fullmatch(tag) or VERSIONED_TAG.fullmatch(tag)):
+    if tag in protected or release["isDraft"] is not False or not any(pattern.fullmatch(tag) for pattern in (LEGACY_TAG, *VERSIONED_TAGS)):
         return False
     created_at = release["createdAt"]
     if not isinstance(created_at, str) or (created := datetime.fromisoformat(created_at)).tzinfo is None:
@@ -80,8 +92,9 @@ def cleanup(repo, cutoff, delete, progress):
     if delete:
         git = ["git", "-C", str(ROOT)]
         checkout = progress.command([*git, "rev-parse", "--verify", "HEAD"]).strip()
-        if progress.command([*git, "status", "--porcelain", "--", MIRROR_LIST, "Casks/"]).strip():
-            raise ValueError("当前工作树的镜像清单或 cask 有未提交改动，停止清理")
+        directories = [directory for _, directory, _ in PACKAGE_TYPES.values()]
+        if progress.command([*git, "status", "--porcelain", "--", MIRROR_LIST, *directories]).strip():
+            raise ValueError("当前工作树的镜像清单或包定义有未提交改动，停止清理")
     protected = protected_tags(repo)
     progress.log(f"开始扫描 Release：保护 {len(protected)} 个当前版本或引用标签")
     endpoint = f"repos/{repo}/releases"
@@ -118,7 +131,7 @@ def main():
     parser = argparse.ArgumentParser(description="清理创建已满 7 天的历史镜像 Release，保留当前版本和引用")
     parser.add_argument("--delete", action="store_true", help="执行删除；不传此参数时仅预览")
     args = parser.parse_args()
-    progress = ProgressLog("homebrew-mirror-cleanup")
+    progress = ProgressLog("package-mirror-cleanup")
     try:
         repo = os.environ.get("GITHUB_REPOSITORY", "")
         if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):

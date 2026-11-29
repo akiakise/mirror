@@ -1,4 +1,4 @@
-name: 同步 Homebrew 镜像
+name: 同步 Homebrew 和 Scoop 镜像
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
             exit 1
           fi
           git switch --detach FETCH_HEAD
-      - name: 同步清单中的 cask 和安装包
+      - name: 同步清单中的包定义和安装包
         env:
           GH_TOKEN: ${{ github.token }}
           GH_PROMPT_DISABLED: '1'
@@ -43,7 +43,7 @@ jobs:
         run: python3 -B scripts/sync_casks.py
       - name: 提交同步结果
         run: |
-          git add -- mirror-list.json Casks/*.rb
+          git add -- mirror-list.json Casks/ bucket/
           if [ -f README.md ]; then
             git add -- README.md
           fi
@@ -52,5 +52,5 @@ jobs:
           fi
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'chore: 同步 Homebrew cask'
+              commit -m 'chore: 同步 Homebrew 和 Scoop 镜像'
           git push origin "HEAD:$GITHUB_REF"

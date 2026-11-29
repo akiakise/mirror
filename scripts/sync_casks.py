@@ -1,5 +1,6 @@
 import argparse
 from datetime import datetime, timedelta, timezone
+from functools import partial
 import hashlib
 import json
 import os
@@ -16,8 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MIRROR_LIST = "mirror-list.json"
 CATALOG_START = "<!-- mirror-catalog:start -->"
 CATALOG_END = "<!-- mirror-catalog:end -->"
-TABLE_HEADER = "| Cask | Homebrew 上游版本 | 下载来源 |\n| --- | --- | --- |"
-TOKEN_PATTERN = r"[a-z0-9]+(?:[-@+.][a-z0-9]+)*"
+TABLE_HEADER = "| 类型 | 包 | 上游版本 | 下载来源 |\n| --- | --- | --- | --- |"
+PACKAGE_TYPES = {"homebrew": ("Homebrew", "Casks", ".rb"), "scoop": ("Scoop", "bucket", ".json")}
+TOKEN_PATTERNS = {"homebrew": r"[a-z0-9]+(?:[-@+.][a-z0-9]+)*", "scoop": r"[a-z0-9]+(?:[-_.][a-z0-9]+)*"}
 VERSION_PATTERN = r"[A-Za-z0-9][A-Za-z0-9._,+-]*"
 SHA256_PATTERN = r"[0-9a-f]{64}"
 URL_STANZA = re.compile(r'^  url ("(?:[^"\\#\n]|\\[^\n]|#\{[^{}\n]+\})+")$', re.MULTILINE)
@@ -26,10 +28,16 @@ CASK_API = "https://formulae.brew.sh/api/cask"
 CASK_SOURCE_PAGE = "https://github.com/Homebrew/homebrew-cask/blob/HEAD"
 UPSTREAM_RAW = "https://raw.githubusercontent.com/Homebrew/homebrew-cask"
 DEFAULT_PROXY = "https://gh-proxy.com/"
-MIRROR_TAG_PREFIX = "mirror-"
-VERSIONED_TAG = re.compile(rf"{MIRROR_TAG_PREFIX}{TOKEN_PATTERN}--{VERSION_PATTERN}")
+TAG_PREFIXES = {"homebrew": "mirror-", "scoop": "scoop-mirror-"}
+VERSIONED_TAGS = tuple(re.compile(rf"{prefix}{TOKEN_PATTERNS[kind]}--{VERSION_PATTERN}") for kind, prefix in TAG_PREFIXES.items())
 UTC_PLUS_8 = timezone(timedelta(hours=8))
 SUPPORTED_SUFFIXES = (".zip", ".dmg", ".pkg", ".tar", ".tar.gz", ".tar.bz2", ".tar.xz", ".tgz", ".bin", ".exe", ".sh")
+SCOOP_BUCKETS = {"main": "Main", "extras": "Extras"}
+SCOOP_ARCHITECTURES = {"64bit": "windows-x64", "32bit": "windows-x86", "arm64": "windows-arm64"}
+SCOOP_SUFFIXES = (".zip", ".7z", ".exe", ".msi", ".msix", ".msixbundle", ".appx", ".appxbundle", ".nupkg", ".tar", ".tar.gz", ".tar.xz", ".tar.bz2", ".tgz")
+SCOOP_SCRIPT_HOOKS = {"pre_install", "post_install", "pre_uninstall", "post_uninstall"}
+SCOOP_SPECIAL_HOSTS = ("fosshub.com", "sourceforge.net", "api.github.com")
+FILENAME_PATTERN = r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9_-])?"
 MAX_RELEASE_ASSETS = 1000
 MAX_ASSET_SIZE = (2 << 30) - 1
 
@@ -97,26 +105,33 @@ class ProgressLog:
 def unique_json_object(pairs):
     fields = dict(pairs)
     if len(fields) != len(pairs):
-        raise ValueError(f"{MIRROR_LIST} 包含重复字段")
+        raise ValueError("JSON 包含重复字段")
     return fields
 
 
 def read_mirror_list(path):
-    catalog = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_json_object)
-    if not isinstance(catalog, dict) or not catalog:
-        raise ValueError(f"{MIRROR_LIST} 必须是非空的 cask 对象")
-    for token, entry in catalog.items():
-        if not re.fullmatch(TOKEN_PATTERN, token) or not isinstance(entry, dict) or entry.keys() - {"version", "state"}:
-            raise ValueError(f"{MIRROR_LIST} 包含无效条目：{token!r}")
-        if "version" in entry:
-            version = entry["version"]
-            if not isinstance(version, str) or not re.fullmatch(VERSION_PATTERN, version):
-                raise ValueError(f"{MIRROR_LIST} 中 {token} 的版本无效")
-            release_tag(token, version)
-        if "state" in entry and (
-            "version" not in entry or not isinstance(entry["state"], str) or not re.fullmatch(SHA256_PATTERN, entry["state"])
-        ):
-            raise ValueError(f"{MIRROR_LIST} 中 {token} 的同步状态无效")
+    try:
+        catalog = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_json_object)
+    except ValueError as error:
+        raise ValueError(f"{path.name}：{error}") from error
+    if not isinstance(catalog, dict) or catalog.keys() != PACKAGE_TYPES.keys():
+        raise ValueError(f"{path.name} 必须包含 homebrew 和 scoop 两个命名空间")
+    for kind, entries in catalog.items():
+        if not isinstance(entries, dict):
+            raise ValueError(f"{path.name} 中 {kind} 必须是包对象")
+        allowed_fields = {"version", "state"} if kind == "homebrew" else {"version", "state", "bucket"}
+        for token, entry in entries.items():
+            package = f"{path.name} 中 {kind}/{token}"
+            if not re.fullmatch(TOKEN_PATTERNS[kind], token) or not isinstance(entry, dict) or entry.keys() - allowed_fields:
+                raise ValueError(f"{package}：无效条目")
+            if kind == "scoop" and entry.get("bucket", "main") not in tuple(SCOOP_BUCKETS):
+                raise ValueError(f"{package}：bucket 必须是 main 或 extras")
+            if "version" in entry:
+                release_tag(kind, token, entry["version"])
+            if "state" in entry and (
+                "version" not in entry or not isinstance(entry["state"], str) or not re.fullmatch(SHA256_PATTERN, entry["state"])
+            ):
+                raise ValueError(f"{package}：同步状态无效")
     return catalog
 
 
@@ -206,18 +221,22 @@ def mirror_state(repo, prefix, metadata, source):
     return hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest()
 
 
-def release_tag(token, version):
-    if not re.fullmatch(TOKEN_PATTERN, token) or not re.fullmatch(VERSION_PATTERN, version) or ".." in version or version.endswith((".", ".lock")):
-        raise ValueError(f"{token} {version}：无法生成安全的 Release 标签")
-    return f"{MIRROR_TAG_PREFIX}{token}--{version}"
+def release_tag(kind, token, version):
+    if (
+        not re.fullmatch(TOKEN_PATTERNS[kind], token)
+        or not isinstance(version, str) or not re.fullmatch(VERSION_PATTERN, version)
+        or ".." in version or version.endswith((".", ".lock")) or (kind == "scoop" and version.lower() == "latest")
+    ):
+        raise ValueError(f"{kind}/{token} {version!r}：无法生成安全的 Release 标签")
+    return f"{TAG_PREFIXES[kind]}{token}--{version}"
 
 
-def release_links(repo, source):
+def referenced_tags(repo, source):
     pattern = re.compile(
-        rf"[\"']([^\s\"']*)https://github\.com/{re.escape(repo)}/releases/download/({MIRROR_TAG_PREFIX}[^/\s\"']+)/",
+        rf"[\"'][^\s\"']*https://github\.com/{re.escape(repo)}/releases/download/([^/\s\"']+)/",
         re.IGNORECASE,
     )
-    return {(prefix, unquote(tag)) for prefix, tag in pattern.findall(source)}
+    return {unquote(tag) for tag in pattern.findall(source)}
 
 
 def platform_label(platform):
@@ -233,8 +252,7 @@ def release_plan(repo, tag, prefix, metadata):
     platforms = dict(platform_metadata(metadata))
     if not platforms:
         raise ValueError(f"{token}：上游未声明支持的平台")
-    files = {}
-    platforms_by_checksum = {}
+    downloads = []
     for platform, target in platforms.items():
         checksum = target["sha256"]
         url = target["url"]
@@ -245,30 +263,41 @@ def release_plan(repo, tag, prefix, metadata):
         if (
             parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
             or target.get("url_specs")
-            or not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9_-])?", name)
+            or not re.fullmatch(FILENAME_PATTERN, name)
         ):
             raise ValueError(f"{token}：发现未校验的安装包或不支持的下载地址")
         if "." in name and not name.lower().endswith(SUPPORTED_SUFFIXES):
             raise ValueError(f"{token}：暂不支持镜像安装包的文件格式：{name}")
-        if files.setdefault(url, (name, checksum)) != (name, checksum):
-            raise ValueError(f"{token}：同一个下载地址对应不同的校验和")
-        platforms_by_checksum.setdefault(checksum, set()).add(platform_label(platform))
+        downloads.append((url, name, checksum, platform_label(platform)))
+
+    assets, urls = release_downloads(repo, tag, prefix, token, version, downloads)
+    mirror_downloads = {checksum: (url, name) for (checksum, name), url in urls.items()}
+    if len(mirror_downloads) != len(urls):
+        raise ValueError(f"{token}：相同校验和对应多个不同的附件文件名")
+    return assets, mirror_downloads
+
+
+def release_downloads(repo, tag, prefix, token, version, downloads):
+    checksums = {}
+    origins = {}
+    platforms = {}
+    for url, name, checksum, platform in sorted(downloads):
+        if checksums.setdefault(url, checksum) != checksum:
+            raise ValueError(f"{tag}：同一个下载地址对应不同的校验和")
+        key = checksum, name
+        origins.setdefault(key, url)
+        platforms.setdefault(key, set()).add(platform)
 
     name_prefix = re.sub(r"[^A-Za-z0-9_-]+", "-", f"{token}-{version}")
     assets = {}
     mirror_downloads = {}
-    for url, (name, checksum) in sorted(files.items()):
-        if checksum in mirror_downloads:
-            if mirror_downloads[checksum][1] != name:
-                raise ValueError(f"{token}：相同校验和对应多个不同的附件文件名")
-            continue
-        labels = "-".join(sorted(platforms_by_checksum[checksum]))
-        file_prefix = f"{name_prefix}-{labels}" if len(platforms_by_checksum) > 1 else name_prefix
+    for (checksum, name), url in origins.items():
+        labels = "-".join(sorted(platforms[checksum, name]))
+        file_prefix = f"{name_prefix}-{labels}" if len(origins) > 1 else name_prefix
         asset_name = f"{file_prefix}-{checksum[:16]}-{name}"
         if assets.setdefault(asset_name, (url, checksum))[1] != checksum:
-            raise ValueError(f"{token}：附件文件名冲突：{asset_name}")
-        mirror_url = f"{prefix}https://github.com/{repo}/releases/download/{quote(tag, safe='')}/{asset_name}"
-        mirror_downloads[checksum] = mirror_url, name
+            raise ValueError(f"{tag}：附件文件名冲突：{asset_name}")
+        mirror_downloads[checksum, name] = f"{prefix}https://github.com/{repo}/releases/download/{quote(tag, safe='')}/{asset_name}"
     return assets, mirror_downloads
 
 
@@ -284,6 +313,90 @@ def replace_download_url(token, source, mirror_downloads):
         "  rename File.basename(mirror_download.first), mirror_download.last if mirror_download"
     )
     return source[:match.start()] + replacement + source[match.end():]
+
+
+def read_scoop_manifest(token, source):
+    try:
+        manifest = json.loads(source, object_pairs_hook=unique_json_object)
+    except ValueError as error:
+        raise ValueError(f"scoop/{token}：{error}") from error
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("version"), str):
+        raise ValueError(f"scoop/{token}：清单缺少有效版本")
+    return manifest
+
+
+def scoop_state(repo, prefix, upstream_url, raw_manifest, current):
+    state = [repo, prefix, upstream_url, hashlib.sha256(raw_manifest).hexdigest(), current]
+    return hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest()
+
+
+def scoop_package_file(tag, url, checksum):
+    digest = re.fullmatch(rf"(?:sha256:)?({SHA256_PATTERN})", checksum, re.IGNORECASE) if isinstance(checksum, str) else None
+    if not isinstance(url, str) or re.search(r"[\s\\]", url) or not digest:
+        raise ValueError(f"{tag}：安装包缺少 HTTPS 下载地址或固定 SHA-256")
+    parsed = urlsplit(url)
+    host = (parsed.hostname or "").rstrip(".")
+    name = parsed.fragment.removeprefix("/") if parsed.fragment else parsed.path.rsplit("/", 1)[-1]
+    if (
+        parsed.scheme != "https" or not host or parsed.username is not None
+        or (parsed.fragment and not parsed.fragment.startswith("/"))
+        or not re.fullmatch(FILENAME_PATTERN, name) or not name.lower().endswith(SCOOP_SUFFIXES)
+    ):
+        raise ValueError(f"{tag}：不支持的 Scoop 下载地址或附件文件名")
+    if any(host == special or host.endswith(f".{special}") for special in SCOOP_SPECIAL_HOSTS):
+        raise ValueError(f"{tag}：不支持 Scoop 特殊下载源 {host}，需要可直接下载的 HTTPS 地址")
+    return parsed._replace(fragment="").geturl(), name, digest[1].lower()
+
+
+def scoop_release_plan(repo, tag, prefix, token, manifest):
+    architectures = manifest.get("architecture", {})
+    if not isinstance(architectures, dict) or architectures.keys() - SCOOP_ARCHITECTURES.keys() or not all(
+        isinstance(overrides, dict) for overrides in architectures.values()
+    ):
+        raise ValueError(f"{tag}：不支持的 Scoop 架构声明")
+    for section in (manifest, *architectures.values()):
+        for field in section:
+            normalized = field.casefold()
+            if field != normalized and normalized in {"version", "architecture", "url", "hash"}:
+                raise ValueError(f"{tag}：Scoop 清单字段 {field!r} 必须使用标准小写名称")
+    sections = [("windows", manifest)] if "url" in manifest else []
+    sections.extend(
+        (SCOOP_ARCHITECTURES[arch], overrides) for arch, overrides in architectures.items()
+        if "url" in overrides or "hash" in overrides or "url" not in manifest
+    )
+    if not sections:
+        raise ValueError(f"{tag}：Scoop 清单未声明下载地址")
+
+    downloads = []
+    replacements = []
+    for platform, section in sections:
+        urls = section.get("url", manifest.get("url"))
+        hashes = section.get("hash", manifest.get("hash"))
+        url_list = [urls] if isinstance(urls, str) else urls
+        hash_list = [hashes] if isinstance(hashes, str) else hashes
+        if not isinstance(url_list, list) or not url_list or not isinstance(hash_list, list) or len(url_list) != len(hash_list):
+            raise ValueError(f"{tag}：{platform} 的下载地址与校验和必须一一对应")
+        files = [scoop_package_file(tag, url, checksum) for url, checksum in zip(url_list, hash_list)]
+        downloads.extend((*file, platform) for file in files)
+        if "url" in section:
+            replacements.append((section, files))
+
+    for section in (manifest, *architectures.values()):
+        fields = {field.casefold() for field in section}
+        if "cookie" in fields:
+            raise ValueError(f"{tag}：不支持需要下载 Cookie 的 Scoop 清单")
+        if SCOOP_SCRIPT_HOOKS.intersection(fields) or any(
+            field.casefold() in {"installer", "uninstaller"} and isinstance(settings, dict)
+            and any(key.casefold() == "script" for key in settings)
+            for field, settings in section.items()
+        ):
+            raise ValueError(f"{tag}：不支持带安装或卸载脚本的 Scoop 清单，脚本可能依赖上游 bucket")
+
+    assets, mirror_urls = release_downloads(repo, tag, prefix, token, manifest["version"], downloads)
+    for section, files in replacements:
+        urls = [f"{mirror_urls[checksum, name]}#/{name}" for _, name, checksum in files]
+        section["url"] = urls if isinstance(section["url"], list) else urls[0]
+    return assets, json.dumps(manifest, ensure_ascii=False, indent=4) + "\n"
 
 
 def gh(progress, *args):
@@ -358,7 +471,7 @@ def publish_release(repo, tag, title, assets, release, progress):
     if len(existing_assets) - len(stale_ids) + len(missing) > MAX_RELEASE_ASSETS:
         raise ValueError(f"{tag}：附件数量超过 {MAX_RELEASE_ASSETS} 个的上限")
 
-    with tempfile.TemporaryDirectory(prefix="brew-mirror-") as directory:
+    with tempfile.TemporaryDirectory(prefix="package-mirror-") as directory:
         paths = []
         for index, (name, (url, checksum)) in enumerate(missing.items(), 1):
             progress.log(f"{tag}：开始下载附件 {name}（{index}/{len(missing)}）")
@@ -420,32 +533,49 @@ def sync(repo, prefix, check, progress):
     catalog = read_mirror_list(catalog_path)
 
     rows = [TABLE_HEADER]
-    updated_catalog = {}
+    updated_catalog = {kind: {} for kind in catalog}
     definitions = {}
     release_plans = []
-    progress.log(f"共 {len(catalog)} 个 cask")
-    for index, (token, entry) in enumerate(catalog.items(), 1):
-        progress.log(f"开始处理 cask {token}（{index}/{len(catalog)}）")
-        metadata = upstream_metadata(progress, token)
-        version = metadata["version"]
-        tag = release_tag(token, version)
-        path = ROOT / "Casks" / f"{token}.rb"
+    packages = [(kind, token, entry) for kind, entries in catalog.items() for token, entry in entries.items()]
+    progress.log(f"共 {len(packages)} 个镜像包（Homebrew {len(catalog['homebrew'])}，Scoop {len(catalog['scoop'])}）")
+    for index, (kind, token, entry) in enumerate(packages, 1):
+        package = f"{kind}/{token}"
+        label, directory, suffix = PACKAGE_TYPES[kind]
+        progress.log(f"开始处理 {package}（{index}/{len(packages)}）")
+        path = ROOT / directory / f"{token}{suffix}"
         current = path.read_text(encoding="utf-8") if path.is_file() else ""
-        state = mirror_state(repo, prefix, metadata, current)
-        if not check and current and state == entry.get("state"):
-            progress.log(f"{token} {version}：上游定义、安装包和镜像地址未变化，跳过（{index}/{len(catalog)}）")
+        if kind == "homebrew":
+            metadata = upstream_metadata(progress, token)
+            version = metadata["version"]
+            source_page = f"{CASK_SOURCE_PAGE}/{quote(metadata['ruby_source_path'])}"
+            state_for = partial(mirror_state, repo, prefix, metadata)
         else:
-            source = upstream_cask(progress, token, metadata)
-            assets, mirror_downloads = release_plan(repo, tag, prefix, metadata)
-            source = replace_download_url(token, source, mirror_downloads)
+            upstream = f"ScoopInstaller/{SCOOP_BUCKETS[entry.get('bucket', 'main')]}"
+            upstream_path = f"master/bucket/{quote(token)}.json"
+            upstream_url = f"https://raw.githubusercontent.com/{upstream}/{upstream_path}"
+            raw_manifest = download(progress, upstream_url)
+            manifest = read_scoop_manifest(token, raw_manifest)
+            version = manifest["version"]
+            source_page = f"https://github.com/{upstream}/blob/{upstream_path}"
+            state_for = partial(scoop_state, repo, prefix, upstream_url, raw_manifest)
+        tag = release_tag(kind, token, version)
+        state = state_for(current)
+        if not check and current and state == entry.get("state"):
+            progress.log(f"{package} {version}：上游定义、安装包和镜像地址未变化，跳过（{index}/{len(packages)}）")
+        else:
+            if kind == "homebrew":
+                source = upstream_cask(progress, token, metadata)
+                assets, mirror_downloads = release_plan(repo, tag, prefix, metadata)
+                source = replace_download_url(token, source, mirror_downloads)
+            else:
+                assets, source = scoop_release_plan(repo, tag, prefix, token, manifest)
             if source != current:
                 definitions[path] = source
-                state = mirror_state(repo, prefix, metadata, source)
-                release_plans.append((tag, f"Homebrew 镜像 {token} {version}", assets))
-            progress.log(f"{token} {version}：已检查 {tag}，{len(assets)} 个附件（{index}/{len(catalog)}）")
-        updated_catalog[token] = {"version": version, "state": state}
-        source_path = quote(metadata["ruby_source_path"])
-        rows.append(f"| [`{token}`]({CASK_SOURCE_PAGE}/{source_path}) | `{version}` | GitHub Releases |")
+                state = state_for(source)
+                release_plans.append((tag, f"{label} 镜像 {token} {version}", assets))
+            progress.log(f"{package} {version}：已检查 {tag}，{len(assets)} 个附件（{index}/{len(packages)}）")
+        updated_catalog[kind][token] = entry | {"version": version, "state": state}
+        rows.append(f"| {label} | [`{token}`]({source_page}) | `{version}` | GitHub Releases |")
 
     if check:
         progress.log("检查完成，不下载安装包、不操作 Release、不写入文件。")
@@ -467,10 +597,10 @@ def sync(repo, prefix, check, progress):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="同步 Homebrew 官方 cask")
+    parser = argparse.ArgumentParser(description="同步 Homebrew 和 Scoop 镜像")
     parser.add_argument("--check", action="store_true", help="仅检查，不下载附件、发布或写入文件")
     args = parser.parse_args()
-    progress = ProgressLog("homebrew-mirror-sync", persist=not args.check)
+    progress = ProgressLog("package-mirror-sync", persist=not args.check)
     try:
         repo = os.environ.get("GITHUB_REPOSITORY", "akiakise/homebrew-mirror")
         if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
