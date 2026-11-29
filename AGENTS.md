@@ -10,7 +10,7 @@
 
 - 增删镜像时，编辑唯一清单 [mirror-list.json](mirror-list.json) 的 `homebrew` 或 `scoop`。新增条目格式为 `"包名": {}`；Scoop 可选 `bucket` 指定 `main` 或 `extras`。推送前按 README 核对安装包的再分发授权。移除镜像时，同时删除对应的 `Casks/*.rb` 或 `bucket/*.json` 文件。
 - 清单中的 `version`、`state`、包定义和 README 展示表由同步脚本生成。README 表保留 `mirror-catalog:start`、`mirror-catalog:end` 标记，链接指向对应的上游定义；同步和清理不读取此表作为输入。
-- 调整安装包支持范围时，先核对上游定义和平台变体。只镜像有固定 SHA-256 的受支持 HTTPS 附件：Homebrew 使用单个顶层下载声明；Scoop 支持顶层和架构下载声明，地址与校验和逐项对应，并保留本地文件名，支持范围见 [README.md](README.md#scoop)。遇到不支持的定义或格式时中止，不改写下载地址；保留上游校验和、安装规则和自更新行为。
+- 调整安装包支持范围时，先核对上游定义和平台变体。只镜像有固定 SHA-256 的受支持 HTTPS 附件：Homebrew 使用单个顶层下载声明；Scoop 支持顶层和架构下载声明，地址与校验和逐项对应，并保留本地文件名，支持范围见 [README.md](README.md#scoop)。遇到不支持的定义或格式时中止，不改写下载地址；保留上游校验和、安装规则、安装卸载脚本和自更新行为。Scoop 清单除下载地址外保持原样，脚本中的 `$bucketsdir\<桶名>\` 等资源路径不改写。
 
 ## 同步与发布
 

@@ -17,5 +17,9 @@
       "state": "f2b7c4d20950e706ef9ab0d570aa9eadffab7e3cce4531e88e8e81428a95b2f6"
     }
   },
-  "scoop": {}
+  "scoop": {
+    "chatgpt": {
+      "bucket": "extras"
+    }
+  }
 }

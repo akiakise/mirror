@@ -37,7 +37,7 @@ scoop bucket add akiakise-mirror https://github.com/akiakise/homebrew-mirror
 
 在 `mirror-list.json` 的 `scoop` 下添加包并完成首次同步后，用 `scoop install akiakise-mirror/<包名>` 安装。Scoop 条目可写成 `"包名": {}`（上游 `main`），或写成 `"包名": {"bucket": "extras"}`。
 
-两类镜像都只改写包定义中的下载地址，保留上游校验和、安装规则和自更新行为。Scoop 仅支持固定 SHA-256 的 HTTPS 直链和声明式安装清单，不支持安装或卸载脚本、下载 Cookie，以及 FossHub、SourceForge、GitHub API 等特殊下载源。普通 GitHub Releases 直链不受此限制。
+两类镜像都只改写包定义中的下载地址，保留上游校验和、安装规则、安装卸载脚本和自更新行为。Scoop 仅支持固定 SHA-256 的 HTTPS 直链，不支持下载 Cookie 以及 FossHub、SourceForge、GitHub API 等特殊下载源，普通 GitHub Releases 直链不受此限制。Scoop 清单中的安装或卸载脚本原样保留，不改写其中的资源路径；脚本引用 `$bucketsdir\<桶名>\` 下的辅助文件时，需要本机已添加对应的上游 bucket（如 `extras`）。
 
 ## 自动同步
 

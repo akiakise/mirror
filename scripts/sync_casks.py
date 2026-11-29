@@ -35,7 +35,6 @@ SUPPORTED_SUFFIXES = (".zip", ".dmg", ".pkg", ".tar", ".tar.gz", ".tar.bz2", ".t
 SCOOP_BUCKETS = {"main": "Main", "extras": "Extras"}
 SCOOP_ARCHITECTURES = {"64bit": "windows-x64", "32bit": "windows-x86", "arm64": "windows-arm64"}
 SCOOP_SUFFIXES = (".zip", ".7z", ".exe", ".msi", ".msix", ".msixbundle", ".appx", ".appxbundle", ".nupkg", ".tar", ".tar.gz", ".tar.xz", ".tar.bz2", ".tgz")
-SCOOP_SCRIPT_HOOKS = {"pre_install", "post_install", "pre_uninstall", "post_uninstall"}
 SCOOP_SPECIAL_HOSTS = ("fosshub.com", "sourceforge.net", "api.github.com")
 FILENAME_PATTERN = r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9_-])?"
 MAX_RELEASE_ASSETS = 1000
@@ -385,12 +384,6 @@ def scoop_release_plan(repo, tag, prefix, token, manifest):
         fields = {field.casefold() for field in section}
         if "cookie" in fields:
             raise ValueError(f"{tag}：不支持需要下载 Cookie 的 Scoop 清单")
-        if SCOOP_SCRIPT_HOOKS.intersection(fields) or any(
-            field.casefold() in {"installer", "uninstaller"} and isinstance(settings, dict)
-            and any(key.casefold() == "script" for key in settings)
-            for field, settings in section.items()
-        ):
-            raise ValueError(f"{tag}：不支持带安装或卸载脚本的 Scoop 清单，脚本可能依赖上游 bucket")
 
     assets, mirror_urls = release_downloads(repo, tag, prefix, token, manifest["version"], downloads)
     for section, files in replacements:
