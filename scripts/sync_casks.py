@@ -595,7 +595,7 @@ def main():
     args = parser.parse_args()
     progress = ProgressLog("package-mirror-sync", persist=not args.check)
     try:
-        repo = os.environ.get("GITHUB_REPOSITORY", "akiakise/homebrew-mirror")
+        repo = os.environ.get("GITHUB_REPOSITORY", "akiakise/mirror")
         if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
             raise ValueError("GITHUB_REPOSITORY 必须为 owner/repo")
         prefix = proxy_prefix(os.environ.get("MIRROR_PROXY_PREFIX", "").strip())

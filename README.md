@@ -21,19 +21,21 @@
 ### Homebrew
 
 ```sh
-brew tap akiakise/mirror
+brew tap akiakise/mirror https://github.com/akiakise/mirror
 brew install --cask akiakise/mirror/claude-code
 brew install --cask akiakise/mirror/thebrowsercompany-dia
 brew install --cask akiakise/mirror/chatgpt
 brew install --cask akiakise/mirror/visual-studio-code
 ```
 
-请用完整名称安装，以选择本 Tap 的同名 cask。
+仓库名为 `mirror` 而不是 `homebrew-mirror`，Homebrew 无法从 tap 名推导地址，必须显式指定仓库 URL。请用完整名称安装，以选择本 Tap 的同名 cask。
+
+曾用旧地址添加过本 Tap 的，先执行 `brew untap akiakise/mirror` 再按上面的命令重新添加。
 
 ### Scoop
 
 ```powershell
-scoop bucket add akiakise-mirror https://github.com/akiakise/homebrew-mirror
+scoop bucket add akiakise-mirror https://github.com/akiakise/mirror
 ```
 
 在 `mirror-list.json` 的 `scoop` 下添加包并完成首次同步后，用 `scoop install akiakise-mirror/<包名>` 安装。Scoop 条目可写成 `"包名": {}`（上游 `main`），或写成 `"包名": {"bucket": "extras"}`。
