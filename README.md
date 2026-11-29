@@ -34,13 +34,30 @@ brew install --cask akiakise/mirror/visual-studio-code
 
 ### Scoop
 
+添加本仓库为 bucket，bucket 名可自取，示例使用 `akiakise-mirror`：
+
 ```powershell
 scoop bucket add akiakise-mirror https://github.com/akiakise/mirror
 ```
 
-在 `mirror-list.json` 的 `scoop` 下添加包并完成首次同步后，用 `scoop install akiakise-mirror/<包名>` 安装。Scoop 条目可写成 `"包名": {}`（上游 `main`），或写成 `"包名": {"bucket": "extras"}`。
+安装镜像中的包时，必须带 bucket 前缀，否则可能命中同时存在的上游同名 bucket：
 
-两类镜像都只改写包定义中的下载地址，保留上游校验和、安装规则、安装卸载脚本和自更新行为。Scoop 仅支持固定 SHA-256 的 HTTPS 直链，不支持下载 Cookie 以及 FossHub、SourceForge、GitHub API 等特殊下载源，普通 GitHub Releases 直链不受此限制。Scoop 清单中的安装或卸载脚本原样保留，不改写其中的资源路径；脚本引用 `$bucketsdir\<桶名>\` 下的辅助文件时，需要本机已添加对应的上游 bucket（如 `extras`）。
+```powershell
+scoop install akiakise-mirror/chatgpt
+```
+
+`chatgpt` 的清单声明了 `suggest`，安装时会提示建议安装 `extras/vcredist2022`。若本机没有 `extras` bucket，可改用 `scoop install vcredist2022`（来自已添加的 `main`），或自行从官方 `extras` 安装。
+
+已安装同名包的，先卸载再装：
+
+```powershell
+scoop uninstall chatgpt
+scoop install akiakise-mirror/chatgpt
+```
+
+以后添加新包时，在 `mirror-list.json` 的 `scoop` 下写 `"包名": {}`（上游 `main`）或 `"包名": {"bucket": "extras"}`，首次同步后即可用 `scoop install akiakise-mirror/<包名>` 安装。
+
+两类镜像都只改写包定义中的下载地址，保留上游校验和、安装规则、安装卸载脚本和自更新行为。Scoop 仅支持固定 SHA-256 的 HTTPS 直链，不支持下载 Cookie 以及 FossHub、SourceForge、GitHub API 等特殊下载源，普通 GitHub Releases 直链不受此限制。Scoop 清单中的安装或卸载脚本原样保留，不改写其中的资源路径；脚本引用 `$bucketsdir\<桶名>\` 下的辅助文件时，需要本机已添加对应的上游 bucket（如 `extras`），且该 bucket 的目录名要与清单中写的一致。
 
 ## 自动同步
 
