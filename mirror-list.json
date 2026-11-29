@@ -2,26 +2,26 @@
   "homebrew": {
     "claude-code": {
       "version": "2.1.326",
-      "state": "9a394ea658ab00e1182ba4e0da32777ae75c3dc089b2ad314245223feb2be8a5"
+      "state": "bb600b6cb55053aa91fe991b1de8a011cf84590a8427595a2063653f03038e91"
     },
     "thebrowsercompany-dia": {
       "version": "1.58.2,91529",
-      "state": "448c583b078809286ca9efcc5b8e91742911786650b43d4f130002968738f689"
+      "state": "d3120a2c7977e46a2a89a501a5636a95fea05ac45c86f3b77a090acc176c1e73"
     },
     "chatgpt": {
       "version": "26.1120.50957",
-      "state": "ea9cb814204adb0129597f868dc7b701fdb2c36f22cd7db7ce6831d3f224eb18"
+      "state": "7003e7dbe87abbb451512df7a54025dd46f3b6ca09abf7755f534540f10777ee"
     },
     "visual-studio-code": {
       "version": "1.148.0",
-      "state": "f2b7c4d20950e706ef9ab0d570aa9eadffab7e3cce4531e88e8e81428a95b2f6"
+      "state": "0089570124219dc4b811fe499b2ab19903c1499c67d4b40f4bf838244132ec7b"
     }
   },
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
       "version": "26.1120.6357.0",
-      "state": "de9b79f1be4eabdc57996aa37b6a5fb039ba324118e1d807a84f530d1d4058b2"
+      "state": "3bb2d86811f09d953dde9b9e19e73d5aff2b1259f2793fc353893846279e5a78"
     }
   }
 }
