@@ -10,7 +10,6 @@
 | 类型 | 包 | 上游版本 | 下载来源 |
 | --- | --- | --- | --- |
 | Homebrew | [`claude-code`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/claude-code.rb) | `2.1.326` | GitHub Releases |
-| Homebrew | [`thebrowsercompany-dia`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/t/thebrowsercompany-dia.rb) | `1.58.2,91529` | GitHub Releases |
 | Homebrew | [`chatgpt`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/chatgpt.rb) | `26.1120.50957` | GitHub Releases |
 | Homebrew | [`visual-studio-code`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/v/visual-studio-code.rb) | `1.148.0` | GitHub Releases |
 | Scoop | [`chatgpt`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/chatgpt.json) | `26.1120.6357.0` | GitHub Releases |
@@ -23,7 +22,6 @@
 ```sh
 brew tap akiakise/mirror https://github.com/akiakise/mirror
 brew install --cask akiakise/mirror/claude-code
-brew install --cask akiakise/mirror/thebrowsercompany-dia
 brew install --cask akiakise/mirror/chatgpt
 brew install --cask akiakise/mirror/visual-studio-code
 ```
@@ -70,8 +68,6 @@ scoop install akiakise-mirror/chatgpt
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `MIRROR_PROXY_PREFIX` | `https://gh-proxy.com/` | 拼接在 GitHub 下载地址前的 HTTPS 前缀。设置为 `direct` 可使用 GitHub 直连；不影响上游地址和 Release 上传。 |
-
-上游包定义的许可不等于安装包的再分发许可。推送清单前，请逐项核对安装包的再分发授权：[Claude Code](https://github.com/anthropics/claude-code/blob/main/LICENSE.md)、[Dia](https://www.diabrowser.com/termsofuse)、[ChatGPT](https://openai.com/policies/terms-of-use/) 和 [Visual Studio Code](https://code.visualstudio.com/license)。微软的标准产品许可不允许分享或发布其 VS Code 安装包；仅在另获再分发授权后，才能将该条目推送到会自动发布的 `main`。
 
 每个包按上游主版本使用独立 Release。Homebrew 保留 `mirror-<cask>--<version>` 格式；Scoop 使用 `scoop-mirror-<包名>--<version>`，避免与同名 cask 冲突。同一个 Release 包含各受支持平台的安装包，包括 Homebrew 上游为旧版系统保留的版本；多附件时，文件名会标出平台和架构，例如 `macos-arm64`、`linux-intel`、`windows-x64`。
 
