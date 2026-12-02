@@ -1,12 +1,12 @@
 {
   "homebrew": {
     "claude-code": {
-      "version": "2.1.330",
-      "state": "1ff464aaf44b682cb6137d6bcd153d8c0861e35472b6f2fa4b6d04b628d5b4d0"
+      "version": "2.1.331",
+      "state": "9559a338c751ef7a56a4f8230a77c8dc912bf5f0a9f8aa2ef74c5e7fc5b36cc9"
     },
     "chatgpt": {
-      "version": "26.1120.50957",
-      "state": "7003e7dbe87abbb451512df7a54025dd46f3b6ca09abf7755f534540f10777ee"
+      "version": "26.1123.91003",
+      "state": "d9ebdd402dddfa6c174a55d6d5aec9271862d25638d3a0759793cd17688b7880"
     },
     "visual-studio-code": {
       "version": "1.148.0",
