@@ -1,8 +1,8 @@
 {
   "homebrew": {
     "claude-code": {
-      "version": "2.1.331",
-      "state": "9559a338c751ef7a56a4f8230a77c8dc912bf5f0a9f8aa2ef74c5e7fc5b36cc9"
+      "version": "2.1.332",
+      "state": "e206c84c1c6894fc62c43bc98b5c7d1eb4aeee8d549ebfb7e23115c9e2b78553"
     },
     "chatgpt": {
       "version": "26.1123.101703",

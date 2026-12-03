@@ -15,4 +15,16 @@
 - 文件操作：`Casks/chatgpt.rb`、`mirror-list.json`
 - README 展示表：已更新
 <!-- mirror-changelog:record:end -->
+<!-- mirror-changelog:record {"change_status":"changed","changed_packages":["homebrew/claude-code"],"checked_packages":5,"readme_updated":true,"release_results":[{"status":"published","tag":"mirror-claude-code--2.1.332"}],"repository":"akiakise/mirror","status":"success","task":"sync","timestamp":"2026-12-04T01:59:14+08:00","unchanged_packages":["homebrew/chatgpt","homebrew/codex","homebrew/visual-studio-code","scoop/chatgpt"],"written_files":["Casks/claude-code.rb","mirror-list.json"]} -->
+### 2026-12-04T01:59:14+08:00 · 同步
+- 仓库：`akiakise/mirror`
+- 状态：成功
+- 检查包数：5
+- 变化状态：`changed`
+- 变化包：`homebrew/claude-code`
+- 无变化包：`homebrew/chatgpt`、`homebrew/codex`、`homebrew/visual-studio-code`、`scoop/chatgpt`
+- Release 操作：`{"status": "published", "tag": "mirror-claude-code--2.1.332"}`
+- 文件操作：`Casks/claude-code.rb`、`mirror-list.json`
+- README 展示表：已更新
+<!-- mirror-changelog:record:end -->
 <!-- mirror-changelog:end -->
