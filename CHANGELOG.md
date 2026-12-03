@@ -27,4 +27,15 @@
 - 文件操作：`Casks/claude-code.rb`、`mirror-list.json`
 - README 展示表：已更新
 <!-- mirror-changelog:record:end -->
+<!-- mirror-changelog:record {"candidate_releases":[],"cutoff":"2026-11-27T01:59:42.951088+08:00","deleted_releases":[],"mode":"delete","protected_count":5,"repository":"akiakise/mirror","skipped_releases":[],"status":"success","task":"cleanup","timestamp":"2026-12-04T01:59:46+08:00"} -->
+### 2026-12-04T01:59:46+08:00 · 清理
+- 仓库：`akiakise/mirror`
+- 状态：成功
+- 清理模式：删除
+- 清理时间截止：`2026-11-27T01:59:42.951088+08:00`
+- 受保护标签数：5
+- 候选 Release：无
+- 实际删除 Release：无
+- 跳过 Release：无
+<!-- mirror-changelog:record:end -->
 <!-- mirror-changelog:end -->
