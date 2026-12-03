@@ -23,6 +23,7 @@
 brew tap akiakise/mirror https://github.com/akiakise/mirror
 brew install --cask akiakise/mirror/claude-code
 brew install --cask akiakise/mirror/chatgpt
+brew install --cask akiakise/mirror/codex
 brew install --cask akiakise/mirror/visual-studio-code
 ```
 
