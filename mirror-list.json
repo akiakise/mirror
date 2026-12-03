@@ -5,20 +5,23 @@
       "state": "9559a338c751ef7a56a4f8230a77c8dc912bf5f0a9f8aa2ef74c5e7fc5b36cc9"
     },
     "chatgpt": {
-      "version": "26.1123.91003",
-      "state": "d9ebdd402dddfa6c174a55d6d5aec9271862d25638d3a0759793cd17688b7880"
+      "version": "26.1123.92249",
+      "state": "99237d499cea5576638541cc0dd2b2af0ecf7ac6babbb5c05985f31fc0480218"
     },
-    "codex": {},
+    "codex": {
+      "version": "0.173.0",
+      "state": "69c34deacc2feaeb253c0a7e58b8e3f6473b070305b90c63408551feb8b05a40"
+    },
     "visual-studio-code": {
-      "version": "1.148.0",
-      "state": "0089570124219dc4b811fe499b2ab19903c1499c67d4b40f4bf838244132ec7b"
+      "version": "1.149.0",
+      "state": "31497ed932320c4172c29ed3a723c5b6f79873f2764d190b9f48ead15f79f3e3"
     }
   },
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
-      "version": "26.1120.6357.0",
-      "state": "3bb2d86811f09d953dde9b9e19e73d5aff2b1259f2793fc353893846279e5a78"
+      "version": "26.1123.13983.0",
+      "state": "d91a0e46a32a108cb2f1007c24c1e6b24884cfce71f7127f5450ad3df90d32c7"
     }
   }
 }
