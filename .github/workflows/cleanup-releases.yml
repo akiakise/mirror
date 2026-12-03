@@ -34,3 +34,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_PROMPT_DISABLED: '1'
         run: python3 -B scripts/cleanup_releases.py --delete
+      - name: 提交清理日志
+        run: |
+          git add -- CHANGELOG.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'chore: 记录历史镜像清理'
+          git push origin "HEAD:$GITHUB_REF"

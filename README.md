@@ -65,6 +65,8 @@ scoop install akiakise-mirror/chatgpt
 
 有变化时，工作流会回写 `mirror-list.json` 的版本和同步状态，并更新 `Casks/*.rb`、`bucket/*.json` 和 README 展示表。默认分支须允许工作流推送。
 
+每次同步任务成功后都会将检查包数、变化包、Release 和文件操作写入 [CHANGELOG.md](CHANGELOG.md)，日志只保留最近 30 天。
+
 在 **Settings → Secrets and variables → Actions → Variables** 设置下列仓库变量：
 
 | 变量 | 默认值 | 说明 |
@@ -80,6 +82,8 @@ scoop install akiakise-mirror/chatgpt
 ## 历史 Release 清理
 
 独立清理任务每天北京时间（UTC+8）**00:00** 触发，与同步任务串行执行。已发布的镜像 Release 创建满 7 天后，只有在既不对应默认分支清单的主版本、也未被 `Casks/` 或 `bucket/` 中的包定义引用时才清理。旧日期 Release 同样受引用保护。删除前如果发现默认分支已变化，任务会停止。只删除 Release 及附件，保留 Git 标签。
+
+清理任务成功后会将候选 Release、实际删除结果和跳过结果追加到 `CHANGELOG.md`，日志同样只保留最近 30 天。
 
 ## 项目维护
 

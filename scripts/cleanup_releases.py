@@ -5,6 +5,7 @@ import os
 import re
 import sys
 
+from changelog import append_record
 from sync_casks import (
     MIRROR_LIST,
     PACKAGE_TYPES,
@@ -89,6 +90,7 @@ def is_expired(release, cutoff, protected):
 
 
 def cleanup(repo, cutoff, delete, progress):
+    summary = {"candidate_releases": [], "deleted_releases": [], "skipped_releases": []}
     if delete:
         git = ["git", "-C", str(ROOT)]
         checkout = progress.command([*git, "rev-parse", "--verify", "HEAD"]).strip()
@@ -107,6 +109,7 @@ def cleanup(repo, cutoff, delete, progress):
         if type(release_id) is not int or release_id <= 0:
             raise ValueError(f"{tag}：GitHub 返回了无效的 Release ID")
         candidates.append((tag, release_id))
+        summary["candidate_releases"].append(tag)
 
     if not candidates:
         progress.log("没有可清理的历史镜像 Release。")
@@ -118,13 +121,17 @@ def cleanup(repo, cutoff, delete, progress):
             continue
         path = f"{endpoint}/{release_id}"
         if read_release(progress, path, release_id, tag)["draft"]:
+            summary["skipped_releases"].append(tag)
             progress.log(f"{tag}：不再满足清理条件，跳过（{index}/{len(candidates)}）")
             continue
         remote = progress.command([*git, "ls-remote", "--exit-code", f"https://github.com/{repo}.git", "HEAD"])
         if checkout + b"\tHEAD" not in remote.splitlines():
             raise ValueError("默认分支已变化或当前检出不是默认分支最新提交，停止清理")
         github_api(progress, path, "--method", "DELETE")
+        summary["deleted_releases"].append(tag)
         progress.log(f"已清理：{tag}（{index}/{len(candidates)}）")
+    summary["protected_count"] = len(protected)
+    return summary
 
 
 def main():
@@ -138,7 +145,21 @@ def main():
             raise ValueError("GITHUB_REPOSITORY 必须为 owner/repo")
         cutoff = datetime.now(UTC_PLUS_8) - timedelta(days=RETENTION_DAYS)
         progress.log(f"开始清理：仓库 {repo}，创建时间截止 {cutoff.isoformat()}，删除模式 {args.delete}")
-        cleanup(repo, cutoff, args.delete, progress)
+        summary = cleanup(repo, cutoff, args.delete, progress)
+        if args.delete:
+            append_record(
+                "cleanup",
+                {
+                    "repository": repo,
+                    "status": "success",
+                    "mode": "delete",
+                    "cutoff": cutoff.isoformat(),
+                    "protected_count": summary["protected_count"],
+                    "candidate_releases": summary["candidate_releases"],
+                    "deleted_releases": summary["deleted_releases"],
+                    "skipped_releases": summary["skipped_releases"],
+                },
+            )
         progress.log("清理成功")
     except KeyboardInterrupt:
         progress.log("清理取消")

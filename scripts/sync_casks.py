@@ -12,6 +12,8 @@ import sys
 import tempfile
 from urllib.parse import quote, unquote, urlsplit
 
+from changelog import append_record
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MIRROR_LIST = "mirror-list.json"
@@ -142,13 +144,16 @@ def update_readme(rows, progress):
         _, end, after = rest.partition(CATALOG_END)
         if not start or not end or current.count(CATALOG_START) != 1 or current.count(CATALOG_END) != 1:
             progress.log("README.md 展示表标记缺失或重复，跳过展示更新")
-            return
+            return False
         updated = before + start + "\n" + "\n".join(rows) + "\n" + end + after
         if updated != current:
             readme.write_text(updated, encoding="utf-8")
             progress.log("已写入 README.md")
+            return True
+        return False
     except (OSError, UnicodeError) as error:
         progress.log(f"跳过 README.md 展示更新：{error}")
+        return False
 
 
 def proxy_prefix(value):
@@ -455,7 +460,7 @@ def publish_release(repo, tag, title, assets, release, progress):
             raise ValueError(f"{tag}：已发布附件不匹配，停止自动替换：{', '.join(sorted(conflicts))}")
         if not missing:
             progress.log(f"{tag}：附件已完整，复用已有 Release")
-            return
+            return "reused"
     if release and release.get("immutable"):
         raise ValueError(f"{tag}：Release 已设为不可变，无法上传附件")
     stale_ids = [asset["id"] for name, asset in existing_assets.items() if was_draft and (name in missing or name not in assets)]
@@ -519,6 +524,7 @@ def publish_release(repo, tag, title, assets, release, progress):
     if release["draft"] is not False or release["id"] != release_id or release["tag_name"] != tag or (was_draft and release["name"] != title):
         raise ValueError(f"{tag}：未找到已发布的目标 Release")
     progress.log(f"{tag}：Release 发布完成")
+    return "published"
 
 
 def sync(repo, prefix, check, progress):
@@ -530,6 +536,14 @@ def sync(repo, prefix, check, progress):
     definitions = {}
     release_plans = []
     packages = [(kind, token, entry) for kind, entries in catalog.items() for token, entry in entries.items()]
+    summary = {
+        "checked_packages": len(packages),
+        "changed_packages": [],
+        "unchanged_packages": [],
+        "release_results": [],
+        "written_files": [],
+        "readme_updated": False,
+    }
     progress.log(f"共 {len(packages)} 个镜像包（Homebrew {len(catalog['homebrew'])}，Scoop {len(catalog['scoop'])}）")
     for index, (kind, token, entry) in enumerate(packages, 1):
         package = f"{kind}/{token}"
@@ -554,8 +568,11 @@ def sync(repo, prefix, check, progress):
         tag = release_tag(kind, token, version)
         state = state_for(current)
         if not check and current and state == entry.get("state"):
+            summary["unchanged_packages"].append(package)
             progress.log(f"{package} {version}：上游定义、安装包和镜像地址未变化，跳过（{index}/{len(packages)}）")
         else:
+            if not check:
+                summary["changed_packages"].append(package)
             if kind == "homebrew":
                 source = upstream_cask(progress, token, metadata)
                 assets, mirror_downloads = release_plan(repo, tag, prefix, metadata)
@@ -572,21 +589,25 @@ def sync(repo, prefix, check, progress):
 
     if check:
         progress.log("检查完成，不下载安装包、不操作 Release、不写入文件。")
-        return
+        return summary
 
     releases = github_list(progress, f"repos/{repo}/releases") if release_plans else []
     for index, (tag, title, assets) in enumerate(release_plans, 1):
         progress.log(f"{tag}：开始同步 Release（{index}/{len(release_plans)}）")
         release = find_release(releases, tag)
-        publish_release(repo, tag, title, assets, release, progress)
+        result = publish_release(repo, tag, title, assets, release, progress)
+        summary["release_results"].append({"tag": tag, "status": result})
         progress.log(f"{tag}：Release 同步完成（{index}/{len(release_plans)}）")
 
     if updated_catalog != catalog:
         definitions[catalog_path] = json.dumps(updated_catalog, indent=2) + "\n"
     for path, contents in definitions.items():
         path.write_text(contents, encoding="utf-8")
+        summary["written_files"].append(str(path.relative_to(ROOT)))
         progress.log(f"已写入 {path.relative_to(ROOT)}")
-    update_readme(rows, progress)
+    summary["readme_updated"] = update_readme(rows, progress)
+    summary["change_status"] = "no-change" if not summary["changed_packages"] else "changed"
+    return summary
 
 
 def main():
@@ -600,7 +621,22 @@ def main():
             raise ValueError("GITHUB_REPOSITORY 必须为 owner/repo")
         prefix = proxy_prefix(os.environ.get("MIRROR_PROXY_PREFIX", "").strip())
         progress.log(f"开始同步：仓库 {repo}，检查模式 {args.check}")
-        sync(repo, prefix, args.check, progress)
+        summary = sync(repo, prefix, args.check, progress)
+        if not args.check:
+            append_record(
+                "sync",
+                {
+                    "repository": repo,
+                    "status": "success",
+                    "checked_packages": summary["checked_packages"],
+                    "change_status": summary["change_status"],
+                    "changed_packages": summary["changed_packages"],
+                    "unchanged_packages": summary["unchanged_packages"],
+                    "release_results": summary["release_results"],
+                    "written_files": summary["written_files"],
+                    "readme_updated": summary["readme_updated"],
+                },
+            )
         progress.log("同步成功")
     except KeyboardInterrupt:
         progress.log("同步取消")
