@@ -30,11 +30,13 @@ jobs:
           fi
           git switch --detach FETCH_HEAD
       - name: 清理创建满 7 天且非当前版本、未被引用的镜像 Release
+        id: cleanup
         env:
           GH_TOKEN: ${{ github.token }}
           GH_PROMPT_DISABLED: '1'
         run: python3 -B scripts/cleanup_releases.py --delete
       - name: 提交清理日志
+        if: ${{ !cancelled() && (steps.cleanup.outcome == 'success' || steps.cleanup.outcome == 'failure') }}
         run: |
           git add -- CHANGELOG.md
           if git diff --cached --quiet; then

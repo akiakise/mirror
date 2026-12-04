@@ -81,7 +81,7 @@ def listed_releases(progress, repo):
 
 def is_expired(release, cutoff, protected):
     tag = release["tagName"]
-    if tag in protected or release["isDraft"] is not False or not any(pattern.fullmatch(tag) for pattern in (LEGACY_TAG, *VERSIONED_TAGS)):
+    if tag in protected or release["isDraft"] is not False or not any(pattern.fullmatch(tag) for pattern in (LEGACY_TAG, *VERSIONED_TAGS.values())):
         return False
     created_at = release["createdAt"]
     if not isinstance(created_at, str) or (created := datetime.fromisoformat(created_at)).tzinfo is None:
@@ -89,8 +89,17 @@ def is_expired(release, cutoff, protected):
     return created <= cutoff
 
 
-def cleanup(repo, cutoff, delete, progress):
-    summary = {"candidate_releases": [], "deleted_releases": [], "skipped_releases": []}
+def describe_release(tag):
+    for kind, pattern in VERSIONED_TAGS.items():
+        if match := pattern.fullmatch(tag):
+            token, version = match.groups()
+            return f"{PACKAGE_TYPES[kind][0]}/{token} {version}"
+    return f"历史 Release {tag}"
+
+
+def cleanup(repo, cutoff, delete, progress, deleted_releases=None):
+    if deleted_releases is None:
+        deleted_releases = []
     if delete:
         git = ["git", "-C", str(ROOT)]
         checkout = progress.command([*git, "rev-parse", "--verify", "HEAD"]).strip()
@@ -109,7 +118,6 @@ def cleanup(repo, cutoff, delete, progress):
         if type(release_id) is not int or release_id <= 0:
             raise ValueError(f"{tag}：GitHub 返回了无效的 Release ID")
         candidates.append((tag, release_id))
-        summary["candidate_releases"].append(tag)
 
     if not candidates:
         progress.log("没有可清理的历史镜像 Release。")
@@ -121,17 +129,15 @@ def cleanup(repo, cutoff, delete, progress):
             continue
         path = f"{endpoint}/{release_id}"
         if read_release(progress, path, release_id, tag)["draft"]:
-            summary["skipped_releases"].append(tag)
             progress.log(f"{tag}：不再满足清理条件，跳过（{index}/{len(candidates)}）")
             continue
         remote = progress.command([*git, "ls-remote", "--exit-code", f"https://github.com/{repo}.git", "HEAD"])
         if checkout + b"\tHEAD" not in remote.splitlines():
             raise ValueError("默认分支已变化或当前检出不是默认分支最新提交，停止清理")
         github_api(progress, path, "--method", "DELETE")
-        summary["deleted_releases"].append(tag)
+        deleted_releases.append(tag)
         progress.log(f"已清理：{tag}（{index}/{len(candidates)}）")
-    summary["protected_count"] = len(protected)
-    return summary
+    return deleted_releases
 
 
 def main():
@@ -145,21 +151,12 @@ def main():
             raise ValueError("GITHUB_REPOSITORY 必须为 owner/repo")
         cutoff = datetime.now(UTC_PLUS_8) - timedelta(days=RETENTION_DAYS)
         progress.log(f"开始清理：仓库 {repo}，创建时间截止 {cutoff.isoformat()}，删除模式 {args.delete}")
-        summary = cleanup(repo, cutoff, args.delete, progress)
-        if args.delete:
-            append_record(
-                "cleanup",
-                {
-                    "repository": repo,
-                    "status": "success",
-                    "mode": "delete",
-                    "cutoff": cutoff.isoformat(),
-                    "protected_count": summary["protected_count"],
-                    "candidate_releases": summary["candidate_releases"],
-                    "deleted_releases": summary["deleted_releases"],
-                    "skipped_releases": summary["skipped_releases"],
-                },
-            )
+        deleted_releases = []
+        try:
+            cleanup(repo, cutoff, args.delete, progress, deleted_releases=deleted_releases)
+        finally:
+            if deleted_releases:
+                append_record("cleanup", [describe_release(tag) for tag in deleted_releases])
         progress.log("清理成功")
     except KeyboardInterrupt:
         progress.log("清理取消")
