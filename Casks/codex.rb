@@ -2,17 +2,17 @@ cask "codex" do
   arch arm: "aarch64", intel: "x86_64"
   os macos: "apple-darwin", linux: "unknown-linux-musl"
 
-  version "0.173.0"
-  sha256 arm:          "128aac3bc103ec9bceb98245b3354d3feb064291d80ee4895753b9174ef6e13c",
-         intel:        "9e8538d101268d503e3659beb38ffc77d07cae583e46cfdda7d897ca21d780c6",
-         arm64_linux:  "607daed39194a57a0ce487e8dd201004c7648e2a07e7bda7d03a275f03e1a24c",
-         x86_64_linux: "9ea3669c8878de6578d8ad86653362d9f06b2bc285247a15857a7f845ce13dec"
+  version "0.174.0"
+  sha256 arm:          "60613f4f92d319ffc3065b8c07bb1339069eaec7b8e29050c69aed1f59224ef5",
+         intel:        "e42d50f29bdc504ea98813f3057a03a56b806b1ad972a389b27bd86a528bfa2b",
+         arm64_linux:  "9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a",
+         x86_64_linux: "c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013"
 
   mirror_download = {
-    "128aac3bc103ec9bceb98245b3354d3feb064291d80ee4895753b9174ef6e13c" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-codex--0.173.0/codex-0-173-0-macos-arm64-128aac3bc103ec9b-codex-package-aarch64-apple-darwin.tar.gz", "codex-package-aarch64-apple-darwin.tar.gz"],
-    "607daed39194a57a0ce487e8dd201004c7648e2a07e7bda7d03a275f03e1a24c" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-codex--0.173.0/codex-0-173-0-linux-arm64-607daed39194a57a-codex-package-aarch64-unknown-linux-musl.tar.gz", "codex-package-aarch64-unknown-linux-musl.tar.gz"],
-    "9e8538d101268d503e3659beb38ffc77d07cae583e46cfdda7d897ca21d780c6" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-codex--0.173.0/codex-0-173-0-macos-intel-9e8538d101268d50-codex-package-x86_64-apple-darwin.tar.gz", "codex-package-x86_64-apple-darwin.tar.gz"],
-    "9ea3669c8878de6578d8ad86653362d9f06b2bc285247a15857a7f845ce13dec" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-codex--0.173.0/codex-0-173-0-linux-intel-9ea3669c8878de65-codex-package-x86_64-unknown-linux-musl.tar.gz", "codex-package-x86_64-unknown-linux-musl.tar.gz"],
+    "60613f4f92d319ffc3065b8c07bb1339069eaec7b8e29050c69aed1f59224ef5" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-codex--0.174.0/codex-0-174-0-macos-arm64-60613f4f92d319ff-codex-package-aarch64-apple-darwin.tar.gz", "codex-package-aarch64-apple-darwin.tar.gz"],
+    "9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-codex--0.174.0/codex-0-174-0-linux-arm64-9f1bb312a958178a-codex-package-aarch64-unknown-linux-musl.tar.gz", "codex-package-aarch64-unknown-linux-musl.tar.gz"],
+    "c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-codex--0.174.0/codex-0-174-0-linux-intel-c354d08714521549-codex-package-x86_64-unknown-linux-musl.tar.gz", "codex-package-x86_64-unknown-linux-musl.tar.gz"],
+    "e42d50f29bdc504ea98813f3057a03a56b806b1ad972a389b27bd86a528bfa2b" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-codex--0.174.0/codex-0-174-0-macos-intel-e42d50f29bdc504e-codex-package-x86_64-apple-darwin.tar.gz", "codex-package-x86_64-apple-darwin.tar.gz"],
   }[sha256.to_s]
   url(mirror_download&.first || "https://github.com/openai/codex/releases/download/rust-v#{version}/codex-package-#{arch}-#{os}.tar.gz")
   rename File.basename(mirror_download.first), mirror_download.last if mirror_download
