@@ -26,6 +26,7 @@ brew install --cask akiakise/mirror/claude-code
 brew install --cask akiakise/mirror/chatgpt
 brew install --cask akiakise/mirror/codex
 brew install --cask akiakise/mirror/visual-studio-code
+brew install --cask akiakise/mirror/thebrowsercompany-dia
 ```
 
 仓库名为 `mirror` 而不是 `homebrew-mirror`，Homebrew 无法从 tap 名推导地址，必须显式指定仓库 URL。请用完整名称安装，以选择本 Tap 的同名 cask。
