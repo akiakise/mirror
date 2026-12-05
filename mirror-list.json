@@ -5,8 +5,8 @@
       "state": "e206c84c1c6894fc62c43bc98b5c7d1eb4aeee8d549ebfb7e23115c9e2b78553"
     },
     "chatgpt": {
-      "version": "26.1123.101703",
-      "state": "ef3855f0650e5524574c1419d61c2688cdb8fa4b213a6416aeb21450b4cf7c58"
+      "version": "26.1201.41126",
+      "state": "98df7f0056fbc2740a68e70a26d4453dcdf2701a804046fbe936031de4a4941b"
     },
     "codex": {
       "version": "0.174.0",
@@ -24,8 +24,8 @@
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
-      "version": "26.1123.13983.0",
-      "state": "d91a0e46a32a108cb2f1007c24c1e6b24884cfce71f7127f5450ad3df90d32c7"
+      "version": "26.1201.5006.0",
+      "state": "f41dcea85a68f98bbca3d4f67d1a0a1ec4f10326b2251f2835316eca6117d7b5"
     }
   }
 }
