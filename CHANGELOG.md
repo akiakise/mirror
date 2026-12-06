@@ -8,4 +8,5 @@
 - 2026-12-04T14:36:41+08:00 同步镜像：Homebrew/codex 0.174.0、Homebrew/thebrowsercompany-dia 1.60.1,92169
 - 2026-12-05T07:05:54+08:00 清理镜像：Homebrew/visual-studio-code 1.148.0
 - 2026-12-05T21:09:01+08:00 同步镜像：Homebrew/chatgpt 26.1201.41126、Scoop/chatgpt 26.1201.5006.0
+- 2026-12-07T06:43:17+08:00 清理镜像：Scoop/chatgpt 26.1120.6357.0
 <!-- mirror-changelog:end -->
