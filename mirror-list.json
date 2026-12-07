@@ -26,6 +26,9 @@
       "bucket": "extras",
       "version": "26.1201.5006.0",
       "state": "f41dcea85a68f98bbca3d4f67d1a0a1ec4f10326b2251f2835316eca6117d7b5"
+    },
+    "vscode": {
+      "bucket": "extras"
     }
   }
 }

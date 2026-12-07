@@ -46,6 +46,7 @@ scoop bucket add akiakise-mirror https://github.com/akiakise/mirror
 
 ```powershell
 scoop install akiakise-mirror/chatgpt
+scoop install akiakise-mirror/vscode
 ```
 
 `chatgpt` 的清单声明了 `suggest`，安装时会提示建议安装 `extras/vcredist2022`。若本机没有 `extras` bucket，可改用 `scoop install vcredist2022`（来自已添加的 `main`），或自行从官方 `extras` 安装。
@@ -55,7 +56,11 @@ scoop install akiakise-mirror/chatgpt
 ```powershell
 scoop uninstall chatgpt
 scoop install akiakise-mirror/chatgpt
+scoop uninstall vscode
+scoop install akiakise-mirror/vscode
 ```
+
+`vscode` 的 `post_install` 引用 `$bucketsdir\extras\scripts\vscode\` 下的 `.reg` 辅助文件来生成右键菜单、文件关联和 GitHub 集成的注册表文件，卸载脚本随后会导入其中三个 `uninstall-*.reg`。需要本机已添加名为 `extras` 的上游 bucket（`scoop bucket add extras`），目录名要与清单一致。缺少该 bucket 时编辑器本体仍能安装，但这些注册表文件不会生成，卸载脚本的 `reg import` 会因此失败。
 
 以后添加新包时，在 `mirror-list.json` 的 `scoop` 下写 `"包名": {}`（上游 `main`）或 `"包名": {"bucket": "extras"}`，首次同步后即可用 `scoop install akiakise-mirror/<包名>` 安装。
 
