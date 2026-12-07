@@ -28,7 +28,9 @@
       "state": "f41dcea85a68f98bbca3d4f67d1a0a1ec4f10326b2251f2835316eca6117d7b5"
     },
     "vscode": {
-      "bucket": "extras"
+      "bucket": "extras",
+      "version": "1.149.0",
+      "state": "e4d70c86ba8ee54c0ecc8e2ee83768449b8815a1aa5b68ccb64e2e1d93b91614"
     }
   }
 }
