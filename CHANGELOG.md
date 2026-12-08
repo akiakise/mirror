@@ -10,4 +10,5 @@
 - 2026-12-05T21:09:01+08:00 同步镜像：Homebrew/chatgpt 26.1201.41126、Scoop/chatgpt 26.1201.5006.0
 - 2026-12-07T06:43:17+08:00 清理镜像：Scoop/chatgpt 26.1120.6357.0
 - 2026-12-07T23:03:12+08:00 同步镜像：Scoop/vscode 1.149.0
+- 2026-12-08T12:54:15+08:00 清理镜像：Homebrew/claude-code 2.1.330
 <!-- mirror-changelog:end -->
