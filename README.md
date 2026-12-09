@@ -83,7 +83,7 @@ scoop install akiakise-mirror/vscode
 
 每个包按上游主版本使用独立 Release。Homebrew 保留 `mirror-<cask>--<version>` 格式；Scoop 使用 `scoop-mirror-<包名>--<version>`，避免与同名 cask 冲突。同一个 Release 包含各受支持平台的安装包，包括 Homebrew 上游为旧版系统保留的版本；多附件时，文件名会标出平台和架构，例如 `macos-arm64`、`linux-intel`、`windows-x64`。
 
-首次同步会记录上游定义和各平台安装包的状态，并将仍使用日期 Release 的 Homebrew 镜像迁移到各自的版本 Release。后续只读取 Homebrew 元数据或 Scoop JSON 来检测变化；状态未变时，不下载安装包，也不操作 Release。只更新一个镜像时，只发布该镜像对应的 Release，不覆盖其他镜像或旧版本的附件。
+首次同步会记录上游定义和各平台安装包的状态，并将仍使用日期 Release 的 Homebrew 镜像迁移到各自的版本 Release。后续同步会固定 Homebrew Cask 默认分支的提交，逐包核对 Ruby 定义和 Homebrew API 快照。若快照滞后，且上游仅变更版本或 SHA-256，脚本会逐平台核对下载地址后同步。遇到无法从快照核实的平台或下载规则时，该包等待 API 更新，其他包继续同步。Scoop 直接检查上游 JSON。只有镜像定义变化的包才进入 Release 同步。
 
 附件经 GitHub SHA-256 校验后才切换下载链接。若上传或回推失败，可重新触发同步。已发布的 Release 只补传缺失附件，保留现有附件；遇到同名附件校验不匹配时停止，需人工处理。请勿启用不可变发布，否则无法补传附件。
 

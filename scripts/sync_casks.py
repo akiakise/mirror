@@ -26,7 +26,12 @@ VERSION_PATTERN = r"[A-Za-z0-9][A-Za-z0-9._,+-]*"
 SHA256_PATTERN = r"[0-9a-f]{64}"
 URL_STANZA = re.compile(r'^  url ("(?:[^"\\#\n]|\\[^\n]|#\{[^{}\n]+\})+")$', re.MULTILINE)
 VERSION_STANZA = re.compile(r'^ {2,}version (?:"([^"\n]+)"|:(latest))$', re.MULTILINE)
+CASK_HASH_PAIR = rf'[a-z0-9_]+: +"{SHA256_PATTERN}"'
+CASK_RELEASE_STANZA = re.compile(
+    rf'^ +(?:version "{VERSION_PATTERN}"|sha256 (?:"{SHA256_PATTERN}"|{CASK_HASH_PAIR}(?:,\s+{CASK_HASH_PAIR})*))$', re.MULTILINE,
+)
 CASK_API = "https://formulae.brew.sh/api/cask"
+CASK_REPOSITORY = "https://github.com/Homebrew/homebrew-cask.git"
 CASK_SOURCE_PAGE = "https://github.com/Homebrew/homebrew-cask/blob/HEAD"
 UPSTREAM_RAW = "https://raw.githubusercontent.com/Homebrew/homebrew-cask"
 DEFAULT_PROXY = "https://gh-proxy.com/"
@@ -192,23 +197,114 @@ def validate_upstream_metadata(token, metadata):
     return metadata
 
 
-def upstream_metadata(progress, token):
-    return validate_upstream_metadata(token, json.loads(download(progress, f"{CASK_API}/{token}.json")))
+def cask_repository_head(progress):
+    result = progress.command(["git", "ls-remote", "--exit-code", CASK_REPOSITORY, "HEAD"]).decode().strip()
+    match = re.fullmatch(r"([0-9a-f]{40})\s+HEAD", result)
+    if not match:
+        raise ValueError("无法确定 Homebrew Cask 默认分支的提交")
+    return match[1]
 
 
-def upstream_cask(progress, token, metadata):
-    commit = metadata["tap_git_head"]
+def upstream_cask(progress, token, head):
+    metadata = validate_upstream_metadata(token, json.loads(download(progress, f"{CASK_API}/{token}.json")))
     path = metadata["ruby_source_path"]
-    source = download(progress, f"{UPSTREAM_RAW}/{commit}/{path}")
-    if hashlib.sha256(source).hexdigest() != metadata["ruby_source_checksum"]["sha256"]:
-        raise ValueError(f"{token}：上游 Ruby 源文件的 SHA-256 不匹配")
+    source = download(progress, f"{UPSTREAM_RAW}/{head}/{path}")
     if not source.startswith(f'cask "{token}" do\n'.encode()):
         raise ValueError(f"{token}：上游 Ruby 源文件的 cask 名称不匹配")
-    return source.decode("utf-8")
+    checksum = hashlib.sha256(source).hexdigest()
+    source = source.decode("utf-8")
+    expected = metadata["ruby_source_checksum"]["sha256"]
+    if checksum != expected:
+        commit = metadata["tap_git_head"]
+        if commit == head:
+            raise ValueError(f"{token}：上游 Ruby 源文件的 SHA-256 不匹配")
+        previous = download(progress, f"{UPSTREAM_RAW}/{commit}/{path}")
+        if hashlib.sha256(previous).hexdigest() != expected:
+            raise ValueError(f"{token}：上游 Ruby 源文件的 SHA-256 不匹配")
+        updated = cask_bump_metadata(metadata, previous.decode("utf-8"), source)
+        if updated is None:
+            return metadata, None
+        progress.log(f"homebrew/{token}：API 快照 {metadata['version']}，按上游提交 {head[:12]} 解析为 {updated['version']}")
+        metadata = updated | {"tap_git_head": head, "ruby_source_checksum": {"sha256": checksum}}
+    return metadata, source
 
 
 def cask_versions(source):
     return {version or latest for version, latest in VERSION_STANZA.findall(source)}
+
+
+def cask_release_values(source):
+    values = {"version": [], "sha256": []}
+
+    def mask(stanza):
+        field = stanza[0].split(maxsplit=1)[0]
+        values[field].extend(re.findall(r'"([^"]+)"', stanza[0]))
+        return re.sub(r'"[^"]+"', '""', stanza[0])
+
+    return CASK_RELEASE_STANZA.sub(mask, source), values
+
+
+def cask_bump_metadata(metadata, previous, source):
+    # 快照提供已经展开的平台选择。只有版本和校验和字面量发生变化时才能复用该选择。
+    previous_shape, old_values = cask_release_values(previous)
+    shape, new_values = cask_release_values(source)
+    if previous_shape != shape:
+        return None
+    # 其余 DSL 若还按版本或校验和选择平台，旧 API 展开的平台集合就不能复用。
+    other_stanzas = CASK_RELEASE_STANZA.sub("", URL_STANZA.sub("", source))
+    literal_text = r'''(?:"[^"\\#\n]*"|'[^'\\\n]*')'''
+    if re.search(r"\b(?:version|sha256)\b", re.sub(literal_text, "", other_stanzas)):
+        return None
+
+    changes = {}
+    for field, before in old_values.items():
+        changes[field] = {}
+        for old, new in zip(before, new_values[field], strict=True):
+            if changes[field].setdefault(old, new) != new:
+                return None
+
+    urls = URL_STANZA.findall(source)
+    if len(urls) != 1:
+        return None
+    template = urls[0][1:-1]
+    selectors = {}
+    for name in ("arch", "os"):
+        if f"#{{{name}}}" in template:
+            pair = r'[a-z]+: +"[A-Za-z0-9._-]+"'
+            matches = re.findall(rf'^  {name} ({pair}(?:, +{pair})*)$', source, re.MULTILINE)
+            if len(matches) != 1:
+                return None
+            selectors[name] = dict(re.findall(r'([a-z]+): +"([A-Za-z0-9._-]+)"', matches[0]))
+
+    def url_for(platform, version):
+        url = template.replace("#{version}", version).replace('#{version.tr(",", "-")}', version.replace(",", "-"))
+        keys = {"arch": "arm" if platform.startswith("arm64_") else "intel", "os": "linux" if platform.endswith("_linux") else "macos"}
+        for name, options in selectors.items():
+            url = url.replace(f"#{{{name}}}", options[keys[name]])
+        return url
+
+    def update_target(platform, target):
+        old_version = target["version"]
+        old_url = url_for(platform, old_version)
+        if old_url != target["url"] or "#" in old_url or "\\" in old_url:
+            return None
+        version = changes["version"][old_version]
+        return {"version": version, "sha256": changes["sha256"][target["sha256"]], "url": url_for(platform, version)}
+
+    try:
+        # Homebrew 在最新 macOS 的 ARM 平台生成顶层字段，其余平台按 variations 覆盖。
+        base = update_target("arm64_macos", metadata)
+        if base is None:
+            return None
+        variations = {}
+        for platform, target in platform_metadata(metadata):
+            updated = update_target(platform, target)
+            if updated is None:
+                return None
+            variations[platform] = metadata["variations"].get(platform, {}) | updated
+    except KeyError:
+        return None
+    return metadata | base | {"variations": variations}
 
 
 def platform_metadata(metadata):
@@ -534,10 +630,12 @@ def sync(repo, prefix, check, progress, operations=None):
     updated_catalog = {kind: {} for kind in catalog}
     definitions = {}
     release_plans = []
+    pending_casks = []
     packages = [(kind, token, entry) for kind, entries in catalog.items() for token, entry in entries.items()]
     if operations is None:
         operations = []
     progress.log(f"共 {len(packages)} 个镜像包（Homebrew {len(catalog['homebrew'])}，Scoop {len(catalog['scoop'])}）")
+    cask_head = cask_repository_head(progress) if catalog["homebrew"] else None
     for index, (kind, token, entry) in enumerate(packages, 1):
         package = f"{kind}/{token}"
         label, directory, suffix = PACKAGE_TYPES[kind]
@@ -545,9 +643,16 @@ def sync(repo, prefix, check, progress, operations=None):
         path = ROOT / directory / f"{token}{suffix}"
         current = path.read_text(encoding="utf-8") if path.is_file() else ""
         if kind == "homebrew":
-            metadata = upstream_metadata(progress, token)
+            metadata, source = upstream_cask(progress, token, cask_head)
             version = metadata["version"]
             source_page = f"{CASK_SOURCE_PAGE}/{quote(metadata['ruby_source_path'])}"
+            if source is None:
+                pending_casks.append(package)
+                progress.log(f"{package}：上游定义已变化，等待 Homebrew API 更新平台数据（{index}/{len(packages)}）")
+                updated_catalog[kind][token] = entry
+                if "version" in entry:
+                    rows.append(f"| {label} | [`{token}`]({source_page}) | `{entry['version']}` | GitHub Releases |")
+                continue
             state_for = partial(mirror_state, repo, prefix, metadata)
         else:
             upstream = f"ScoopInstaller/{SCOOP_BUCKETS[entry.get('bucket', 'main')]}"
@@ -564,7 +669,6 @@ def sync(repo, prefix, check, progress, operations=None):
             progress.log(f"{package} {version}：上游定义、安装包和镜像地址未变化，跳过（{index}/{len(packages)}）")
         else:
             if kind == "homebrew":
-                source = upstream_cask(progress, token, metadata)
                 assets, mirror_downloads = release_plan(repo, tag, prefix, metadata)
                 source = replace_download_url(token, source, mirror_downloads)
             else:
@@ -578,6 +682,8 @@ def sync(repo, prefix, check, progress, operations=None):
         rows.append(f"| {label} | [`{token}`]({source_page}) | `{version}` | GitHub Releases |")
 
     if check:
+        if pending_casks:
+            raise ValueError(f"上游平台数据尚未就绪，无法完成预检：{', '.join(pending_casks)}")
         progress.log("检查完成，不下载安装包、不操作 Release、不写入文件。")
         return operations
 
