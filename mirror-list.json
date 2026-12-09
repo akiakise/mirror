@@ -5,16 +5,16 @@
       "state": "e206c84c1c6894fc62c43bc98b5c7d1eb4aeee8d549ebfb7e23115c9e2b78553"
     },
     "chatgpt": {
-      "version": "26.1201.41126",
-      "state": "98df7f0056fbc2740a68e70a26d4453dcdf2701a804046fbe936031de4a4941b"
+      "version": "26.1204.51411",
+      "state": "6851503a34f2a969ac016f1b485f7f9344d5132ea3b8808d0274b109a72c4e2d"
     },
     "codex": {
       "version": "0.175.0",
       "state": "8a80fe2447369e7790379011e4d36f2dba444adb3de3d7e87d1a76a49da3c9cc"
     },
     "visual-studio-code": {
-      "version": "1.149.1",
-      "state": "eb9c8d74550d81f43a01cd4e05cf97eb99bdeb2284eebe0d3855691f6d581683"
+      "version": "1.150.0",
+      "state": "e63da9e3060514d351c669922216c683fbfaacb75309c5b5cfb073f25f0abd05"
     },
     "thebrowsercompany-dia": {
       "version": "1.60.1,92169",
@@ -29,8 +29,8 @@
     },
     "vscode": {
       "bucket": "extras",
-      "version": "1.149.1",
-      "state": "b5130a5655260ba50af4619ec37bc3061cdafa960b95b388decee7e5ab00271f"
+      "version": "1.150.0",
+      "state": "0715c0fdfd1fbd69bc470395b99cb8ac2726ed1a21ab7fe9713c1e9f77701f2c"
     }
   }
 }
