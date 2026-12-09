@@ -11,9 +11,9 @@ cask "visual-studio-code" do
     end
   end
   on_monterey :or_newer do
-    version "1.149.0"
-    sha256 arm:   "5e93e551fefb60e6eda2766b5a7e04f856b510bb9d55a9a6783a4a483dba63b0",
-           intel: "fd8ec2f18800b6674f0d8d5c59727a580d3f4b6e0f71b85917c6a594698c5461"
+    version "1.149.1"
+    sha256 arm:   "151ffdb6ca83b201ea331c1d1fb008161ce39d43ec0352397f3447a844390684",
+           intel: "d310bd9e0ab3725c54104dcefd1f23cf5c17898b05679049d030636ce6ab0e1d"
 
     livecheck do
       url "https://update.code.visualstudio.com/api/update/#{arch}/stable/latest"
@@ -24,10 +24,10 @@ cask "visual-studio-code" do
   end
 
   mirror_download = {
-    "35dd438808dde1dd1f65490ffe7713ed64102324c0809efbec0b4eb2809b218b" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-visual-studio-code--1.149.0/visual-studio-code-1-149-0-macos-arm64-35dd438808dde1dd-stable", "stable"],
-    "5e93e551fefb60e6eda2766b5a7e04f856b510bb9d55a9a6783a4a483dba63b0" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-visual-studio-code--1.149.0/visual-studio-code-1-149-0-macos-arm64-5e93e551fefb60e6-stable", "stable"],
-    "c41872149a205f3a3be3e5d3a8f04920407a0762531e607f78dc93f4d4813cda" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-visual-studio-code--1.149.0/visual-studio-code-1-149-0-macos-intel-c41872149a205f3a-stable", "stable"],
-    "fd8ec2f18800b6674f0d8d5c59727a580d3f4b6e0f71b85917c6a594698c5461" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-visual-studio-code--1.149.0/visual-studio-code-1-149-0-macos-intel-fd8ec2f18800b667-stable", "stable"],
+    "151ffdb6ca83b201ea331c1d1fb008161ce39d43ec0352397f3447a844390684" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-visual-studio-code--1.149.1/visual-studio-code-1-149-1-macos-arm64-151ffdb6ca83b201-stable", "stable"],
+    "35dd438808dde1dd1f65490ffe7713ed64102324c0809efbec0b4eb2809b218b" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-visual-studio-code--1.149.1/visual-studio-code-1-149-1-macos-arm64-35dd438808dde1dd-stable", "stable"],
+    "c41872149a205f3a3be3e5d3a8f04920407a0762531e607f78dc93f4d4813cda" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-visual-studio-code--1.149.1/visual-studio-code-1-149-1-macos-intel-c41872149a205f3a-stable", "stable"],
+    "d310bd9e0ab3725c54104dcefd1f23cf5c17898b05679049d030636ce6ab0e1d" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-visual-studio-code--1.149.1/visual-studio-code-1-149-1-macos-intel-d310bd9e0ab3725c-stable", "stable"],
   }[sha256.to_s]
   url(mirror_download&.first || "https://update.code.visualstudio.com/#{version}/#{arch}/stable")
   rename File.basename(mirror_download.first), mirror_download.last if mirror_download
