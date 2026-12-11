@@ -5,12 +5,12 @@
       "state": "e206c84c1c6894fc62c43bc98b5c7d1eb4aeee8d549ebfb7e23115c9e2b78553"
     },
     "chatgpt": {
-      "version": "26.1204.51411",
-      "state": "6851503a34f2a969ac016f1b485f7f9344d5132ea3b8808d0274b109a72c4e2d"
+      "version": "26.1209.21633",
+      "state": "78f6d34184d6594f8fe3278c4e664207a2c798d67a7d68c27719fc7f53020cfb"
     },
     "codex": {
-      "version": "0.175.0",
-      "state": "8a80fe2447369e7790379011e4d36f2dba444adb3de3d7e87d1a76a49da3c9cc"
+      "version": "0.177.1",
+      "state": "fd6f3cf526dab339b3d82ed14cd5ed3a968b41d6dbebb1dbf98ba314f246972a"
     },
     "visual-studio-code": {
       "version": "1.150.0",
@@ -24,8 +24,8 @@
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
-      "version": "26.1201.5006.0",
-      "state": "f41dcea85a68f98bbca3d4f67d1a0a1ec4f10326b2251f2835316eca6117d7b5"
+      "version": "26.1209.2770.0",
+      "state": "c519b6150bc446e18bb2a3b1a6793085dfec0bed2e41b62b7f616e2103ed311b"
     },
     "vscode": {
       "bucket": "extras",
