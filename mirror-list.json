@@ -5,12 +5,12 @@
       "state": "e206c84c1c6894fc62c43bc98b5c7d1eb4aeee8d549ebfb7e23115c9e2b78553"
     },
     "chatgpt": {
-      "version": "26.1209.21633",
-      "state": "78f6d34184d6594f8fe3278c4e664207a2c798d67a7d68c27719fc7f53020cfb"
+      "version": "26.1209.32027",
+      "state": "cede238f75b35c23bc52892b620d34830a548c634c8f03ad54a05654e6f70190"
     },
     "codex": {
-      "version": "0.177.1",
-      "state": "fd6f3cf526dab339b3d82ed14cd5ed3a968b41d6dbebb1dbf98ba314f246972a"
+      "version": "0.177.3",
+      "state": "19c55bea40fdfa1e67198279461c89a600848f7a10a76cc6b7e651242e4bb838"
     },
     "visual-studio-code": {
       "version": "1.150.0",
