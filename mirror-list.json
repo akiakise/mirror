@@ -24,8 +24,8 @@
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
-      "version": "26.1209.4107.0",
-      "state": "2337423a845ee0190b9c26e34fe560b5d65ad23ad562e9c774383dffb39611cb"
+      "version": "26.1209.5187.0",
+      "state": "1b8d91e1cbd11a6976d3aad0f248f2e514387834f4573b28584060fe3fdb93b4"
     },
     "vscode": {
       "bucket": "extras",

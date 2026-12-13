@@ -14,7 +14,7 @@
 | Homebrew | [`codex`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/codex.rb) | `0.177.4` | GitHub Releases |
 | Homebrew | [`visual-studio-code`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/v/visual-studio-code.rb) | `1.150.0` | GitHub Releases |
 | Homebrew | [`thebrowsercompany-dia`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/t/thebrowsercompany-dia.rb) | `1.61.0,93049` | GitHub Releases |
-| Scoop | [`chatgpt`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/chatgpt.json) | `26.1209.4107.0` | GitHub Releases |
+| Scoop | [`chatgpt`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/chatgpt.json) | `26.1209.5187.0` | GitHub Releases |
 | Scoop | [`vscode`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vscode.json) | `1.150.0` | GitHub Releases |
 <!-- mirror-catalog:end -->
 

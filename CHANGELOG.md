@@ -3,6 +3,7 @@
 同步或清理任务有实际镜像操作时，每次运行记录一行。每次写入时保留最近 30 天的记录，按时间从新到旧排列。
 
 <!-- mirror-changelog:start -->
+- 2026-12-14T02:56:53+08:00 同步镜像：Scoop/chatgpt 26.1209.5187.0
 - 2026-12-13T14:16:58+08:00 同步镜像：Homebrew/chatgpt 26.1209.41427、Homebrew/codex 0.177.4、Scoop/chatgpt 26.1209.4107.0
 - 2026-12-13T03:26:39+08:00 同步镜像：Homebrew/chatgpt 26.1209.32027、Homebrew/codex 0.177.3
 - 2026-12-12T16:07:50+08:00 清理镜像：Scoop/chatgpt 26.1201.5006.0、Homebrew/chatgpt 26.1201.41126
