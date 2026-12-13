@@ -91,9 +91,10 @@ def append_record(task, items, path=CHANGELOG_PATH, now=None):
         return
     path = Path(path)
     current = _timestamp(now)
-    prefix, suffix, previous = _read_document(path)
+    prefix, suffix, records = _read_document(path)
     cutoff = current - timedelta(hours=RETENTION_HOURS)
-    lines = [line for timestamp, line in previous if timestamp >= cutoff]
-    lines.append(f"- {current.isoformat()} {TASK_LABELS[task]}：{'、'.join(items)}")
+    records.insert(0, (current, f"- {current.isoformat()} {TASK_LABELS[task]}：{'、'.join(items)}"))
+    records.sort(key=lambda record: record[0], reverse=True)
+    lines = [line for timestamp, line in records if timestamp >= cutoff]
     _write_atomically(path, prefix + "\n".join(lines) + "\n" + suffix)
 

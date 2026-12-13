@@ -1,23 +1,23 @@
 # 自动任务日志
 
-同步或清理任务有实际镜像操作时，每次运行在下方追加一行。每次写入时保留最近 30 天的记录。
+同步或清理任务有实际镜像操作时，每次运行记录一行。每次写入时保留最近 30 天的记录，按时间从新到旧排列。
 
 <!-- mirror-changelog:start -->
-- 2026-12-03T19:23:03+08:00 同步镜像：Homebrew/chatgpt 26.1123.101703
-- 2026-12-04T01:59:14+08:00 同步镜像：Homebrew/claude-code 2.1.332
-- 2026-12-04T14:36:41+08:00 同步镜像：Homebrew/codex 0.174.0、Homebrew/thebrowsercompany-dia 1.60.1,92169
-- 2026-12-05T07:05:54+08:00 清理镜像：Homebrew/visual-studio-code 1.148.0
-- 2026-12-05T21:09:01+08:00 同步镜像：Homebrew/chatgpt 26.1201.41126、Scoop/chatgpt 26.1201.5006.0
-- 2026-12-07T06:43:17+08:00 清理镜像：Scoop/chatgpt 26.1120.6357.0
-- 2026-12-07T23:03:12+08:00 同步镜像：Scoop/vscode 1.149.0
-- 2026-12-08T12:54:15+08:00 清理镜像：Homebrew/claude-code 2.1.330
-- 2026-12-09T09:46:07+08:00 同步镜像：Scoop/vscode 1.149.1
-- 2026-12-09T09:46:29+08:00 清理镜像：Homebrew/claude-code 2.1.331、Homebrew/chatgpt 26.1123.91003
-- 2026-12-09T14:25:05+08:00 同步镜像：Homebrew/codex 0.175.0、Homebrew/visual-studio-code 1.149.1
-- 2026-12-10T01:47:22+08:00 同步镜像：Homebrew/chatgpt 26.1204.51411、Homebrew/visual-studio-code 1.150.0、Scoop/vscode 1.150.0
-- 2026-12-11T03:25:02+08:00 同步镜像：Homebrew/thebrowsercompany-dia 1.61.0,93049
-- 2026-12-11T15:59:36+08:00 清理镜像：Homebrew/thebrowsercompany-dia 1.60.1,92169、Homebrew/codex 0.174.0、Scoop/chatgpt 26.1123.13983.0、Homebrew/visual-studio-code 1.149.0、Homebrew/codex 0.173.0、Homebrew/chatgpt 26.1123.92249、Homebrew/chatgpt 26.1123.101703
-- 2026-12-12T04:40:22+08:00 同步镜像：Homebrew/chatgpt 26.1209.21633、Homebrew/codex 0.177.1、Scoop/chatgpt 26.1209.2770.0
-- 2026-12-12T16:07:50+08:00 清理镜像：Scoop/chatgpt 26.1201.5006.0、Homebrew/chatgpt 26.1201.41126
 - 2026-12-13T03:26:39+08:00 同步镜像：Homebrew/chatgpt 26.1209.32027、Homebrew/codex 0.177.3
+- 2026-12-12T16:07:50+08:00 清理镜像：Scoop/chatgpt 26.1201.5006.0、Homebrew/chatgpt 26.1201.41126
+- 2026-12-12T04:40:22+08:00 同步镜像：Homebrew/chatgpt 26.1209.21633、Homebrew/codex 0.177.1、Scoop/chatgpt 26.1209.2770.0
+- 2026-12-11T15:59:36+08:00 清理镜像：Homebrew/thebrowsercompany-dia 1.60.1,92169、Homebrew/codex 0.174.0、Scoop/chatgpt 26.1123.13983.0、Homebrew/visual-studio-code 1.149.0、Homebrew/codex 0.173.0、Homebrew/chatgpt 26.1123.92249、Homebrew/chatgpt 26.1123.101703
+- 2026-12-11T03:25:02+08:00 同步镜像：Homebrew/thebrowsercompany-dia 1.61.0,93049
+- 2026-12-10T01:47:22+08:00 同步镜像：Homebrew/chatgpt 26.1204.51411、Homebrew/visual-studio-code 1.150.0、Scoop/vscode 1.150.0
+- 2026-12-09T14:25:05+08:00 同步镜像：Homebrew/codex 0.175.0、Homebrew/visual-studio-code 1.149.1
+- 2026-12-09T09:46:29+08:00 清理镜像：Homebrew/claude-code 2.1.331、Homebrew/chatgpt 26.1123.91003
+- 2026-12-09T09:46:07+08:00 同步镜像：Scoop/vscode 1.149.1
+- 2026-12-08T12:54:15+08:00 清理镜像：Homebrew/claude-code 2.1.330
+- 2026-12-07T23:03:12+08:00 同步镜像：Scoop/vscode 1.149.0
+- 2026-12-07T06:43:17+08:00 清理镜像：Scoop/chatgpt 26.1120.6357.0
+- 2026-12-05T21:09:01+08:00 同步镜像：Homebrew/chatgpt 26.1201.41126、Scoop/chatgpt 26.1201.5006.0
+- 2026-12-05T07:05:54+08:00 清理镜像：Homebrew/visual-studio-code 1.148.0
+- 2026-12-04T14:36:41+08:00 同步镜像：Homebrew/codex 0.174.0、Homebrew/thebrowsercompany-dia 1.60.1,92169
+- 2026-12-04T01:59:14+08:00 同步镜像：Homebrew/claude-code 2.1.332
+- 2026-12-03T19:23:03+08:00 同步镜像：Homebrew/chatgpt 26.1123.101703
 <!-- mirror-changelog:end -->
