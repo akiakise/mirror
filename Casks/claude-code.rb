@@ -2,17 +2,17 @@ cask "claude-code" do
   arch arm: "arm64", intel: "x64"
   os macos: "darwin", linux: "linux"
 
-  version "2.1.332"
-  sha256 arm:          "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
-         intel:        "3ceb285194091d45b150561ac5d58ab5a58cddcdc6d086f883039a652c037cfa",
-         arm64_linux:  "50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0",
-         x86_64_linux: "a2df1f41bb00250992926420d0063f89b127cb81abdd284dbefb80c50ff1d026"
+  version "2.1.345"
+  sha256 arm:          "5aa4a299fe6fc9d03003c1e98684b2f27ccb9ebf0f29fd0467e98eacd5ab737c",
+         intel:        "5e2e7f0ef52ea7de1d9e5442f23e9a2e5591ce534f29dc4aba4539629c4668f9",
+         arm64_linux:  "15c947b38f057fae24a172a02f236e5d08dab8377f2c7b152c41905f59975ac1",
+         x86_64_linux: "ae700e8ead0ca546017716bb07d708b13647de63e0cb9218eed14f3ec59139d6"
 
   mirror_download = {
-    "3ceb285194091d45b150561ac5d58ab5a58cddcdc6d086f883039a652c037cfa" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-claude-code--2.1.332/claude-code-2-1-332-macos-intel-3ceb285194091d45-claude", "claude"],
-    "50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-claude-code--2.1.332/claude-code-2-1-332-linux-arm64-50c305fcb8912851-claude", "claude"],
-    "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-claude-code--2.1.332/claude-code-2-1-332-macos-arm64-5b8214f8f082f318-claude", "claude"],
-    "a2df1f41bb00250992926420d0063f89b127cb81abdd284dbefb80c50ff1d026" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-claude-code--2.1.332/claude-code-2-1-332-linux-intel-a2df1f41bb002509-claude", "claude"],
+    "15c947b38f057fae24a172a02f236e5d08dab8377f2c7b152c41905f59975ac1" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-claude-code--2.1.345/claude-code-2-1-345-linux-arm64-15c947b38f057fae-claude", "claude"],
+    "5aa4a299fe6fc9d03003c1e98684b2f27ccb9ebf0f29fd0467e98eacd5ab737c" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-claude-code--2.1.345/claude-code-2-1-345-macos-arm64-5aa4a299fe6fc9d0-claude", "claude"],
+    "5e2e7f0ef52ea7de1d9e5442f23e9a2e5591ce534f29dc4aba4539629c4668f9" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-claude-code--2.1.345/claude-code-2-1-345-macos-intel-5e2e7f0ef52ea7de-claude", "claude"],
+    "ae700e8ead0ca546017716bb07d708b13647de63e0cb9218eed14f3ec59139d6" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-claude-code--2.1.345/claude-code-2-1-345-linux-intel-ae700e8ead0ca546-claude", "claude"],
   }[sha256.to_s]
   url(mirror_download&.first || "https://downloads.claude.ai/claude-code-releases/#{version}/#{os}-#{arch}/claude")
   rename File.basename(mirror_download.first), mirror_download.last if mirror_download

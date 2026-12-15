@@ -1,0 +1,52 @@
+{
+    "version": "b13269",
+    "description": "Inference of LLaMA model in pure C/C++ (CUDA 13 version)",
+    "homepage": "https://llama.app",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/scoop-mirror-llama.cpp-cu13--b13269/llama-cpp-cu13-b13269-windows-x64-7a5ccd3a7567f2d4-llama-b13269-bin-win-cuda-13.5-x64.zip#/llama-b13269-bin-win-cuda-13.5-x64.zip",
+            "hash": "7a5ccd3a7567f2d49ba5d9bc312e6a170e07185bf3ca5afd9001f863e8471772"
+        },
+        "arm64": {
+            "url": "https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/scoop-mirror-llama.cpp-cu13--b13269/llama-cpp-cu13-b13269-windows-arm64-6273a194c4419391-llama-b13269-bin-win-cuda-13.5-arm64.zip#/llama-b13269-bin-win-cuda-13.5-arm64.zip",
+            "hash": "6273a194c44193916fcd1ce03f16852f4e4569174d8bec7d9097291bfb6b9f82"
+        }
+    },
+    "bin": [
+        "llama-batched-bench.exe",
+        "llama-bench.exe",
+        "llama-cli.exe",
+        "llama-completion.exe",
+        "llama-fit-params.exe",
+        "llama-gemma3-cli.exe",
+        "llama-gguf-split.exe",
+        "llama-imatrix.exe",
+        "llama-llava-cli.exe",
+        "llama-minicpmv-cli.exe",
+        "llama-mtmd-cli.exe",
+        "llama-perplexity.exe",
+        "llama-quantize.exe",
+        "llama-qwen2vl-cli.exe",
+        "llama-server.exe",
+        "llama-tokenize.exe",
+        "llama-tts.exe",
+        "llama.exe"
+    ],
+    "persist": "models",
+    "checkver": {
+        "github": "https://api.github.com/repos/ggml-org/llama.cpp/releases",
+        "jsonpath": "$[*].assets[*].browser_download_url",
+        "regex": "download/(?<version>b[\\d]+)/llama-\\k<version>-bin-win-cuda-(?<cudax64>13\\.\\d+)-x64\\.zip.*cuda-(?<cudaarm64>13\\.\\d+)-arm64\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ggml-org/llama.cpp/releases/download/$version/llama-$version-bin-win-cuda-$matchCudax64-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/ggml-org/llama.cpp/releases/download/$version/llama-$version-bin-win-cuda-$matchCudaarm64-arm64.zip"
+            }
+        }
+    }
+}

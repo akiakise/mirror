@@ -1,8 +1,8 @@
 {
   "homebrew": {
     "claude-code": {
-      "version": "2.1.332",
-      "state": "e206c84c1c6894fc62c43bc98b5c7d1eb4aeee8d549ebfb7e23115c9e2b78553"
+      "version": "2.1.345",
+      "state": "98440db058a204cd7dd608e454a0683f6cc76b1c90909c020fd0dc4b89b9616f"
     },
     "chatgpt": {
       "version": "26.1212.21740",
@@ -24,8 +24,8 @@
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
-      "version": "26.1209.5187.0",
-      "state": "1b8d91e1cbd11a6976d3aad0f248f2e514387834f4573b28584060fe3fdb93b4"
+      "version": "26.1212.2500.0",
+      "state": "46f61dd1979d46003469ff11c532abf43644174dafcdd110f2f86351a050f64f"
     },
     "vscode": {
       "bucket": "extras",
@@ -33,10 +33,14 @@
       "state": "0715c0fdfd1fbd69bc470395b99cb8ac2726ed1a21ab7fe9713c1e9f77701f2c"
     },
     "llama.cpp-cu13": {
-      "bucket": "versions"
+      "bucket": "versions",
+      "version": "b13269",
+      "state": "94ca0d03e324a3004c3c74785ae9e7672488d3becbb9e09bbda8bc0cbdc7481f"
     },
     "llama.cpp-cu13-dll": {
-      "bucket": "versions"
+      "bucket": "versions",
+      "version": "b13269",
+      "state": "11a175940fd6e99d74cb207f50ea0e0166d267894e61701feb0977523bd2eb43"
     }
   }
 }
