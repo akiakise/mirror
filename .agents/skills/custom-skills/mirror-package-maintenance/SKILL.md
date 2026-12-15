@@ -26,7 +26,7 @@ description: 维护本仓库 Homebrew Tap 与 Scoop Bucket 的镜像清单：新
 ## 新增镜像
 
 1. 确认生态与包名：Homebrew 用上游 cask 名（`Casks/` 对应 `homebrew-cask` 的 token），Scoop 用上游 bucket 文件名。包名须匹配脚本校验规则，Homebrew 为 `[a-z0-9]+([-@+.]…)*`，Scoop 为 `[a-z0-9]+([-_.]…)*`。
-2. 在同一生态下追加条目：Homebrew 写 `"包名": {}`；Scoop 写 `"包名": {}`（上游 `Main`）或 `"包名": {"bucket": "extras"}`。不要手写 `version` / `state`，它们由同步写入。
+2. 在同一生态下追加条目：Homebrew 写 `"包名": {}`；Scoop 写 `"包名": {}`（上游 `Main`）、`"包名": {"bucket": "extras"}` 或 `"包名": {"bucket": "versions"}`。不要手写 `version` / `state`，它们由同步写入。
 3. 预检：`python3 -B scripts/sync_casks.py --check`。该命令读取上游元数据与定义、校验下载地址和固定 SHA-256，不下载安装包、不写文件、不操作 Release。失败时按报错中止，不改写下载地址，也不为通过校验而放宽支持范围。
 4. 允许镜像的条件：Homebrew 为单个顶层 `url` / `version` 声明；Scoop 支持顶层与 `architecture` 下载声明、地址与校验和一一对应；附件必须是带固定 SHA-256 的 HTTPS 直链，且后缀在脚本 `SUPPORTED_SUFFIXES` / `SCOOP_SUFFIXES` 内。含 `cookie`、`url_specs`、FossHub、SourceForge、`api.github.com` 等特殊来源的定义会被拒绝，遇到即报告不支持。
 5. 修订 README 的安装说明，不要改 `mirror-catalog` 表。
@@ -53,7 +53,7 @@ description: 维护本仓库 Homebrew Tap 与 Scoop Bucket 的镜像清单：新
 
 ## 调整 bucket
 
-1. 仅 Scoop 条目可加或改 `bucket` 字段，取值 `main` 或 `extras`；改动等价于换上游来源，需重新执行新增流程的预检步骤。
+1. 仅 Scoop 条目可加或改 `bucket` 字段，取值 `main`、`extras` 或 `versions`；改动等价于换上游来源，需重新执行新增流程的预检步骤。
 2. 切换 bucket 后若上游版本或定义变化，同步会为新版本创建 Release，旧版本 Release 由清理任务在失去引用 7 天后回收。
 
 ## 收尾核对

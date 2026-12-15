@@ -48,7 +48,11 @@ scoop bucket add akiakise-mirror https://github.com/akiakise/mirror
 ```powershell
 scoop install akiakise-mirror/chatgpt
 scoop install akiakise-mirror/vscode
+scoop install akiakise-mirror/llama.cpp-cu13
+scoop install akiakise-mirror/llama.cpp-cu13-dll
 ```
+
+若需在 Windows 上使用 CUDA 13 GPU 后端，需要同时安装 `llama.cpp-cu13` 和提供对应运行时 DLL 的 `llama.cpp-cu13-dll`。
 
 `chatgpt` 的清单声明了 `suggest`，安装时会提示建议安装 `extras/vcredist2022`。若本机没有 `extras` bucket，可改用 `scoop install vcredist2022`（来自已添加的 `main`），或自行从官方 `extras` 安装。
 
@@ -59,11 +63,15 @@ scoop uninstall chatgpt
 scoop install akiakise-mirror/chatgpt
 scoop uninstall vscode
 scoop install akiakise-mirror/vscode
+scoop uninstall llama.cpp-cu13
+scoop install akiakise-mirror/llama.cpp-cu13
+scoop uninstall llama.cpp-cu13-dll
+scoop install akiakise-mirror/llama.cpp-cu13-dll
 ```
 
 `vscode` 的 `post_install` 引用 `$bucketsdir\extras\scripts\vscode\` 下的 `.reg` 辅助文件来生成右键菜单、文件关联和 GitHub 集成的注册表文件，卸载脚本随后会导入其中三个 `uninstall-*.reg`。需要本机已添加名为 `extras` 的上游 bucket（`scoop bucket add extras`），目录名要与清单一致。缺少该 bucket 时编辑器本体仍能安装，但这些注册表文件不会生成，卸载脚本的 `reg import` 会因此失败。
 
-以后添加新包时，在 `mirror-list.json` 的 `scoop` 下写 `"包名": {}`（上游 `main`）或 `"包名": {"bucket": "extras"}`，首次同步后即可用 `scoop install akiakise-mirror/<包名>` 安装。
+以后添加新包时，在 `mirror-list.json` 的 `scoop` 下写 `"包名": {}`（上游 `main`）、`"包名": {"bucket": "extras"}` 或 `"包名": {"bucket": "versions"}`，首次同步后即可用 `scoop install akiakise-mirror/<包名>` 安装。
 
 两类镜像都只改写包定义中的下载地址，保留上游校验和、安装规则、安装卸载脚本和自更新行为。Scoop 仅支持固定 SHA-256 的 HTTPS 直链，不支持下载 Cookie 以及 FossHub、SourceForge、GitHub API 等特殊下载源，普通 GitHub Releases 直链不受此限制。Scoop 清单中的安装或卸载脚本原样保留，不改写其中的资源路径；脚本引用 `$bucketsdir\<桶名>\` 下的辅助文件时，需要本机已添加对应的上游 bucket（如 `extras`），且该 bucket 的目录名要与清单中写的一致。
 
@@ -97,4 +105,4 @@ scoop install akiakise-mirror/vscode
 
 新增或移除镜像、修改同步逻辑及本地验证，见 [AGENTS.md](AGENTS.md)。
 
-Homebrew 定义来自 [Homebrew/homebrew-cask](https://github.com/Homebrew/homebrew-cask)，许可见 [Casks/LICENSE](Casks/LICENSE)。Scoop 定义来自 [ScoopInstaller/Main](https://github.com/ScoopInstaller/Main) 或 [ScoopInstaller/Extras](https://github.com/ScoopInstaller/Extras)。
+Homebrew 定义来自 [Homebrew/homebrew-cask](https://github.com/Homebrew/homebrew-cask)，许可见 [Casks/LICENSE](Casks/LICENSE)。Scoop 定义来自 [ScoopInstaller/Main](https://github.com/ScoopInstaller/Main)、[ScoopInstaller/Extras](https://github.com/ScoopInstaller/Extras) 或 [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions)。

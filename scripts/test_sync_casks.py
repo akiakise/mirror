@@ -139,6 +139,30 @@ class CaskSyncTest(unittest.TestCase):
             self.sync(check=True)
         self.publish.assert_not_called()
 
+    def test_versions_bucket_uses_versions_upstream(self):
+        self.responses[self.head_url] = self.old
+        catalog = json.loads(self.catalog.read_text())
+        catalog["scoop"]["llama.cpp-cu13"] = {"bucket": "versions"}
+        self.catalog.write_text(json.dumps(catalog))
+        self.responses["https://raw.githubusercontent.com/ScoopInstaller/Versions/master/bucket/llama.cpp-cu13.json"] = json.dumps({
+            "version": "b13269",
+            "architecture": {
+                "64bit": {"url": "https://example.org/llama-x64.zip", "hash": "3" * 64},
+                "arm64": {"url": "https://example.org/llama-arm64.zip", "hash": "4" * 64},
+            },
+        }).encode()
+
+        self.assertEqual(self.sync(), [("scoop", "llama.cpp-cu13", "b13269")])
+
+        tag, _, assets = self.publish.call_args.args[1:4]
+        self.assertEqual(tag, "scoop-mirror-llama.cpp-cu13--b13269")
+        self.assertEqual(len(assets), 2)
+        self.assertIn("llama-cpp-cu13-b13269-windows-x64-", self.root.joinpath("bucket/llama.cpp-cu13.json").read_text())
+        self.assertIn(
+            "https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13.json",
+            self.root.joinpath("README.md").read_text(),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

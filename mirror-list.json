@@ -31,6 +31,12 @@
       "bucket": "extras",
       "version": "1.150.0",
       "state": "0715c0fdfd1fbd69bc470395b99cb8ac2726ed1a21ab7fe9713c1e9f77701f2c"
+    },
+    "llama.cpp-cu13": {
+      "bucket": "versions"
+    },
+    "llama.cpp-cu13-dll": {
+      "bucket": "versions"
     }
   }
 }

@@ -42,7 +42,7 @@ VERSIONED_TAGS = {
 }
 UTC_PLUS_8 = timezone(timedelta(hours=8))
 SUPPORTED_SUFFIXES = (".zip", ".dmg", ".pkg", ".tar", ".tar.gz", ".tar.bz2", ".tar.xz", ".tgz", ".bin", ".exe", ".sh")
-SCOOP_BUCKETS = {"main": "Main", "extras": "Extras"}
+SCOOP_BUCKETS = {"main": "Main", "extras": "Extras", "versions": "Versions"}
 SCOOP_ARCHITECTURES = {"64bit": "windows-x64", "32bit": "windows-x86", "arm64": "windows-arm64"}
 SCOOP_SUFFIXES = (".zip", ".7z", ".exe", ".msi", ".msix", ".msixbundle", ".appx", ".appxbundle", ".nupkg", ".tar", ".tar.gz", ".tar.xz", ".tar.bz2", ".tgz")
 SCOOP_SPECIAL_HOSTS = ("fosshub.com", "sourceforge.net", "api.github.com")
@@ -134,7 +134,7 @@ def read_mirror_list(path):
             if not re.fullmatch(TOKEN_PATTERNS[kind], token) or not isinstance(entry, dict) or entry.keys() - allowed_fields:
                 raise ValueError(f"{package}：无效条目")
             if kind == "scoop" and entry.get("bucket", "main") not in tuple(SCOOP_BUCKETS):
-                raise ValueError(f"{package}：bucket 必须是 main 或 extras")
+                raise ValueError(f"{package}：bucket 必须是 main、extras 或 versions")
             if "version" in entry:
                 release_tag(kind, token, entry["version"])
             if "state" in entry and (
