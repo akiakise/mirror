@@ -5,42 +5,42 @@
       "state": "98440db058a204cd7dd608e454a0683f6cc76b1c90909c020fd0dc4b89b9616f"
     },
     "chatgpt": {
-      "version": "26.1212.21740",
-      "state": "21b00defa36d57bd9541b77ba2f22b7927faee6fe1a238fb3d03f8b0a6a1048f"
+      "version": "26.1212.32238",
+      "state": "b51e112e615a6cda4142464340d645dd0076ef338e0501756bf375763d211515"
     },
     "codex": {
       "version": "0.177.4",
       "state": "e0d973ba1e7348763ccca8350c3d3b770a7d8d7b5fb8e96a100353982216faf3"
     },
     "visual-studio-code": {
-      "version": "1.150.0",
-      "state": "e63da9e3060514d351c669922216c683fbfaacb75309c5b5cfb073f25f0abd05"
+      "version": "1.151.0",
+      "state": "6dd381f9e7d91a6c46adb9a7e43c4e332214680a075ab88bda20b2aa6133c027"
     },
     "thebrowsercompany-dia": {
-      "version": "1.61.0,93049",
-      "state": "c0fa3693bb71cc1dd552cef6f7c04704bf51c58dd383f2df56b1024ebd3cdcce"
+      "version": "1.62.0,93607",
+      "state": "4a9f2ad528c3bef42e46fb80c9a55dd81f56884a1d5f9abed3aa0ed9d64a94a2"
     }
   },
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
-      "version": "26.1212.2500.0",
-      "state": "46f61dd1979d46003469ff11c532abf43644174dafcdd110f2f86351a050f64f"
+      "version": "26.1212.4238.0",
+      "state": "190f55fbce808d922cb5241c0f5e8583ce8a7fb6003ea2fbde29ab587415cdb6"
     },
     "vscode": {
       "bucket": "extras",
-      "version": "1.150.0",
-      "state": "0715c0fdfd1fbd69bc470395b99cb8ac2726ed1a21ab7fe9713c1e9f77701f2c"
+      "version": "1.151.0",
+      "state": "08281432b67d966ef7d8ab3c2594bc9ac0507ebe35ce52708a63036f7c313517"
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13269",
-      "state": "94ca0d03e324a3004c3c74785ae9e7672488d3becbb9e09bbda8bc0cbdc7481f"
+      "version": "b13338",
+      "state": "be637a2fedcaef3c4b07d723de8b4382c041859d2925dc3a72f2d8ce0c968ecc"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13269",
-      "state": "11a175940fd6e99d74cb207f50ea0e0166d267894e61701feb0977523bd2eb43"
+      "version": "b13338",
+      "state": "ba4adbd53cb52ee10a9671489bb85f00dcb1118a6d0fcd42a558b540c4d808a7"
     }
   }
 }

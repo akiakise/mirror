@@ -3,6 +3,7 @@
 同步或清理任务有实际镜像操作时，每次运行记录一行。每次写入时保留最近 30 天的记录，按时间从新到旧排列。
 
 <!-- mirror-changelog:start -->
+- 2026-12-16T08:13:59+08:00 同步镜像：Homebrew/chatgpt 26.1212.32238、Homebrew/visual-studio-code 1.151.0、Homebrew/thebrowsercompany-dia 1.62.0,93607、Scoop/chatgpt 26.1212.4238.0、Scoop/vscode 1.151.0、Scoop/llama.cpp-cu13 b13338、Scoop/llama.cpp-cu13-dll b13338
 - 2026-12-15T20:33:43+08:00 清理镜像：Scoop/vscode 1.149.1、Scoop/vscode 1.149.0、Homebrew/claude-code 2.1.332
 - 2026-12-15T10:09:50+08:00 同步镜像：Homebrew/claude-code 2.1.345、Scoop/chatgpt 26.1212.2500.0、Scoop/llama.cpp-cu13 b13269、Scoop/llama.cpp-cu13-dll b13269
 - 2026-12-15T04:36:57+08:00 同步镜像：Homebrew/chatgpt 26.1212.21740
