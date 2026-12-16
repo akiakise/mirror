@@ -5,12 +5,12 @@
       "state": "98440db058a204cd7dd608e454a0683f6cc76b1c90909c020fd0dc4b89b9616f"
     },
     "chatgpt": {
-      "version": "26.1212.32238",
-      "state": "b51e112e615a6cda4142464340d645dd0076ef338e0501756bf375763d211515"
+      "version": "26.1212.42035",
+      "state": "31079ea576055fe15e6f7864029e8cb2fbd35f2b72ad4b7caf083da45d5bb77d"
     },
     "codex": {
-      "version": "0.177.4",
-      "state": "e0d973ba1e7348763ccca8350c3d3b770a7d8d7b5fb8e96a100353982216faf3"
+      "version": "0.178.0",
+      "state": "73de6a573523102a21a2f560ecfa1b7cdeae918021da33f7032fe41e1a18c075"
     },
     "visual-studio-code": {
       "version": "1.151.0",
@@ -34,13 +34,13 @@
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13338",
-      "state": "be637a2fedcaef3c4b07d723de8b4382c041859d2925dc3a72f2d8ce0c968ecc"
+      "version": "b13361",
+      "state": "ab763944103efbb0de7e106886074e47de69c600fe74a3de8c7108c6b40afef1"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13338",
-      "state": "ba4adbd53cb52ee10a9671489bb85f00dcb1118a6d0fcd42a558b540c4d808a7"
+      "version": "b13361",
+      "state": "48734fb9743bfa839bf7dd0cfeb2230fc5bba723c2b86068c201afcc47cabc6b"
     }
   }
 }
