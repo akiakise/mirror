@@ -17,8 +17,8 @@
       "state": "6dd381f9e7d91a6c46adb9a7e43c4e332214680a075ab88bda20b2aa6133c027"
     },
     "thebrowsercompany-dia": {
-      "version": "1.62.0,93607",
-      "state": "4a9f2ad528c3bef42e46fb80c9a55dd81f56884a1d5f9abed3aa0ed9d64a94a2"
+      "version": "1.62.1,93741",
+      "state": "eca2b0b84a0a93a8c47d023a956ea39cda56ef740de543f214b3532d4c452037"
     }
   },
   "scoop": {
@@ -34,13 +34,13 @@
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13361",
-      "state": "ab763944103efbb0de7e106886074e47de69c600fe74a3de8c7108c6b40afef1"
+      "version": "b13385",
+      "state": "51bb5ade4cde4e83f5c24abab6bae463219fa8a7b3ebd9615e41453d034f8456"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13361",
-      "state": "48734fb9743bfa839bf7dd0cfeb2230fc5bba723c2b86068c201afcc47cabc6b"
+      "version": "b13385",
+      "state": "b10a10a90f9f6ba129ba077c19cde04e0ef4db49d1a0ec5371ba33bf518ef9c3"
     }
   }
 }

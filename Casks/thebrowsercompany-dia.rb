@@ -1,9 +1,9 @@
 cask "thebrowsercompany-dia" do
-  version "1.62.0,93607"
-  sha256 "bf5dbeaf08327ee951a8f2078094c96fec4dacdf561377fb65b1bbc64c612373"
+  version "1.62.1,93741"
+  sha256 "9eae57600a58ea4b4ad8297b893eb0d87cda6672011e461a63d6a6738af1cec5"
 
   mirror_download = {
-    "bf5dbeaf08327ee951a8f2078094c96fec4dacdf561377fb65b1bbc64c612373" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-thebrowsercompany-dia--1.62.0%2C93607/thebrowsercompany-dia-1-62-0-93607-bf5dbeaf08327ee9-Dia-1.62.0-93607.zip", "Dia-1.62.0-93607.zip"],
+    "9eae57600a58ea4b4ad8297b893eb0d87cda6672011e461a63d6a6738af1cec5" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-thebrowsercompany-dia--1.62.1%2C93741/thebrowsercompany-dia-1-62-1-93741-9eae57600a58ea4b-Dia-1.62.1-93741.zip", "Dia-1.62.1-93741.zip"],
   }[sha256.to_s]
   url(mirror_download&.first || "https://releases.diabrowser.com/release/Dia-#{version.tr(",", "-")}.zip")
   rename File.basename(mirror_download.first), mirror_download.last if mirror_download
