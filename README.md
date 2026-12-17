@@ -14,10 +14,10 @@
 | Homebrew | [`codex`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/codex.rb) | `0.178.0` | GitHub Releases |
 | Homebrew | [`visual-studio-code`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/v/visual-studio-code.rb) | `1.151.0` | GitHub Releases |
 | Homebrew | [`thebrowsercompany-dia`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/t/thebrowsercompany-dia.rb) | `1.62.1,93741` | GitHub Releases |
-| Scoop | [`chatgpt`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/chatgpt.json) | `26.1212.4238.0` | GitHub Releases |
+| Scoop | [`chatgpt`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/chatgpt.json) | `26.1212.5555.0` | GitHub Releases |
 | Scoop | [`vscode`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vscode.json) | `1.151.0` | GitHub Releases |
-| Scoop | [`llama.cpp-cu13`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13.json) | `b13409` | GitHub Releases |
-| Scoop | [`llama.cpp-cu13-dll`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13-dll.json) | `b13409` | GitHub Releases |
+| Scoop | [`llama.cpp-cu13`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13.json) | `b13418` | GitHub Releases |
+| Scoop | [`llama.cpp-cu13-dll`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13-dll.json) | `b13418` | GitHub Releases |
 <!-- mirror-catalog:end -->
 
 ## 安装

@@ -24,8 +24,8 @@
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
-      "version": "26.1212.4238.0",
-      "state": "190f55fbce808d922cb5241c0f5e8583ce8a7fb6003ea2fbde29ab587415cdb6"
+      "version": "26.1212.5555.0",
+      "state": "286c2cd000f3df57278753ba796d933d9355a77ef1ad85066bd1738b44e2b21c"
     },
     "vscode": {
       "bucket": "extras",
@@ -34,13 +34,13 @@
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13409",
-      "state": "0078df3d640b8c4fb807624dcf7d743552969b1d67d73eadd17b5a9120ba41dd"
+      "version": "b13418",
+      "state": "069193124c257e26c18feabe6398bee7abf9d45837b631658e727fb07e618c90"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13409",
-      "state": "66dc62805ff00c6b2bdcf2eef228e4e73b67c449a51abe776321ce6e7e5b1714"
+      "version": "b13418",
+      "state": "e990c368d152cb33ff8b4b9828d2e48d7c899bf2001bc16db343d511e3cc1969"
     }
   }
 }
