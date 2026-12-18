@@ -5,27 +5,27 @@
       "state": "98440db058a204cd7dd608e454a0683f6cc76b1c90909c020fd0dc4b89b9616f"
     },
     "chatgpt": {
-      "version": "26.1212.42035",
-      "state": "31079ea576055fe15e6f7864029e8cb2fbd35f2b72ad4b7caf083da45d5bb77d"
+      "version": "26.1215.22330",
+      "state": "c0e69f38642fe60c7028be7d1ae466e5088b081f0df5681e917bce7c71681a83"
     },
     "codex": {
-      "version": "0.178.0",
-      "state": "73de6a573523102a21a2f560ecfa1b7cdeae918021da33f7032fe41e1a18c075"
+      "version": "0.179.0",
+      "state": "b6612a49a207bc6282cf799e50dfb13a705168f12a4b76359f6e4148ab8dd526"
     },
     "visual-studio-code": {
       "version": "1.151.0",
       "state": "6dd381f9e7d91a6c46adb9a7e43c4e332214680a075ab88bda20b2aa6133c027"
     },
     "thebrowsercompany-dia": {
-      "version": "1.62.1,93741",
-      "state": "eca2b0b84a0a93a8c47d023a956ea39cda56ef740de543f214b3532d4c452037"
+      "version": "1.62.2,93918",
+      "state": "ee797445727972f625791c579a28b9fc9b0b42162b36e97864a4b8294506960b"
     }
   },
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
-      "version": "26.1212.5555.0",
-      "state": "286c2cd000f3df57278753ba796d933d9355a77ef1ad85066bd1738b44e2b21c"
+      "version": "26.1215.2850.0",
+      "state": "b1096924c2e5e7ce47a52f1aeaf8cecee2e2d09350a18e0602b5664dfd50c1be"
     },
     "vscode": {
       "bucket": "extras",
@@ -34,13 +34,13 @@
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13418",
-      "state": "069193124c257e26c18feabe6398bee7abf9d45837b631658e727fb07e618c90"
+      "version": "b13435",
+      "state": "683e009f5128a6c5db12838949f653b55673d7f1d56e4d76b252a6a7a9d5a6cf"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13418",
-      "state": "e990c368d152cb33ff8b4b9828d2e48d7c899bf2001bc16db343d511e3cc1969"
+      "version": "b13435",
+      "state": "19f3f0bc3c32129f245e5e3e79434bb4b68e3ef0dca75440cbc1dc32df9033cb"
     }
   }
 }
