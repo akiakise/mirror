@@ -2,13 +2,13 @@ cask "chatgpt" do
   arch arm: "arm64", intel: "x64"
   livecheck_arch = on_arch_conditional intel: "-x64"
 
-  version "26.1215.22330"
-  sha256 arm:   "70ccd16fa213e0b089a6546fe4ac1e9d9d54856fcb70a239fb747f057b31b1fc",
-         intel: "0e72d847c8718c77fcc68c5c7ecf828b765f2d924434d38b421dd9aa6b15676b"
+  version "26.1215.41732"
+  sha256 arm:   "a2afcb283cd841ed70979664b9de7d114f62f70d920076f7cd447fbfcc12b6a8",
+         intel: "144c5aa444bca96d5036593b6a00ca62a6b43eff835560cebdb97b36e90b4fba"
 
   mirror_download = {
-    "0e72d847c8718c77fcc68c5c7ecf828b765f2d924434d38b421dd9aa6b15676b" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-chatgpt--26.1215.22330/chatgpt-26-1215-22330-macos-intel-0e72d847c8718c77-ChatGPT-darwin-x64-26.1215.22330.zip", "ChatGPT-darwin-x64-26.1215.22330.zip"],
-    "70ccd16fa213e0b089a6546fe4ac1e9d9d54856fcb70a239fb747f057b31b1fc" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-chatgpt--26.1215.22330/chatgpt-26-1215-22330-macos-arm64-70ccd16fa213e0b0-ChatGPT-darwin-arm64-26.1215.22330.zip", "ChatGPT-darwin-arm64-26.1215.22330.zip"],
+    "144c5aa444bca96d5036593b6a00ca62a6b43eff835560cebdb97b36e90b4fba" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-chatgpt--26.1215.41732/chatgpt-26-1215-41732-macos-intel-144c5aa444bca96d-ChatGPT-darwin-x64-26.1215.41732.zip", "ChatGPT-darwin-x64-26.1215.41732.zip"],
+    "a2afcb283cd841ed70979664b9de7d114f62f70d920076f7cd447fbfcc12b6a8" => ["https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/mirror-chatgpt--26.1215.41732/chatgpt-26-1215-41732-macos-arm64-a2afcb283cd841ed-ChatGPT-darwin-arm64-26.1215.41732.zip", "ChatGPT-darwin-arm64-26.1215.41732.zip"],
   }[sha256.to_s]
   url(mirror_download&.first || "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-#{arch}-#{version}.zip")
   rename File.basename(mirror_download.first), mirror_download.last if mirror_download

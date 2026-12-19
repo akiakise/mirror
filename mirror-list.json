@@ -1,20 +1,20 @@
 {
   "homebrew": {
     "claude-code": {
-      "version": "2.1.345",
-      "state": "98440db058a204cd7dd608e454a0683f6cc76b1c90909c020fd0dc4b89b9616f"
+      "version": "2.1.352",
+      "state": "9840c928fb28885c7522d1d5d142a24c297f0bc45f32a792b2766e66886ec8f3"
     },
     "chatgpt": {
-      "version": "26.1215.22330",
-      "state": "c0e69f38642fe60c7028be7d1ae466e5088b081f0df5681e917bce7c71681a83"
+      "version": "26.1215.41732",
+      "state": "2620a7bd2558f9a248c42ebf1697cd0aae88446ff0d0b42f557ff84dc6759d6a"
     },
     "codex": {
       "version": "0.179.0",
       "state": "b6612a49a207bc6282cf799e50dfb13a705168f12a4b76359f6e4148ab8dd526"
     },
     "visual-studio-code": {
-      "version": "1.151.0",
-      "state": "6dd381f9e7d91a6c46adb9a7e43c4e332214680a075ab88bda20b2aa6133c027"
+      "version": "1.151.1",
+      "state": "68b96f3746bf1605aa2ad520b39637dff04e9aa8124933c24bc97175def753d4"
     },
     "thebrowsercompany-dia": {
       "version": "1.62.2,93918",
@@ -29,18 +29,18 @@
     },
     "vscode": {
       "bucket": "extras",
-      "version": "1.151.0",
-      "state": "08281432b67d966ef7d8ab3c2594bc9ac0507ebe35ce52708a63036f7c313517"
+      "version": "1.151.1",
+      "state": "3fafe5fe31b40b9aaf4d4926859f52a5cae9d5bd57e7682ef6b54b2a460fc887"
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13435",
-      "state": "683e009f5128a6c5db12838949f653b55673d7f1d56e4d76b252a6a7a9d5a6cf"
+      "version": "b13494",
+      "state": "c5d060e04219c44d9fda251c73c45ee9958c3f0f5c589f48396d3912923e2ebe"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13435",
-      "state": "19f3f0bc3c32129f245e5e3e79434bb4b68e3ef0dca75440cbc1dc32df9033cb"
+      "version": "b13494",
+      "state": "09207b2c5e4b8833d9943941c3da8e4eff6b5c7199521be67263f3346fab60d3"
     }
   }
 }
