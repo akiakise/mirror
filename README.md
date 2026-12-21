@@ -16,8 +16,8 @@
 | Homebrew | [`thebrowsercompany-dia`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/t/thebrowsercompany-dia.rb) | `1.62.2,93918` | GitHub Releases |
 | Scoop | [`chatgpt`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/chatgpt.json) | `26.1215.2850.0` | GitHub Releases |
 | Scoop | [`vscode`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vscode.json) | `1.151.1` | GitHub Releases |
-| Scoop | [`llama.cpp-cu13`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13.json) | `b13548` | GitHub Releases |
-| Scoop | [`llama.cpp-cu13-dll`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13-dll.json) | `b13548` | GitHub Releases |
+| Scoop | [`llama.cpp-cu13`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13.json) | `b13559` | GitHub Releases |
+| Scoop | [`llama.cpp-cu13-dll`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13-dll.json) | `b13559` | GitHub Releases |
 <!-- mirror-catalog:end -->
 
 ## 安装
