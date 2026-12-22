@@ -10,7 +10,7 @@
 | 类型 | 包 | 上游版本 | 下载来源 |
 | --- | --- | --- | --- |
 | Homebrew | [`claude-code`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/claude-code.rb) | `2.1.352` | GitHub Releases |
-| Homebrew | [`chatgpt`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/chatgpt.rb) | `26.1215.41732` | GitHub Releases |
+| Homebrew | [`chatgpt`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/chatgpt.rb) | `26.1215.61830` | GitHub Releases |
 | Homebrew | [`codex`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/codex.rb) | `0.179.0` | GitHub Releases |
 | Homebrew | [`visual-studio-code`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/v/visual-studio-code.rb) | `1.151.1` | GitHub Releases |
 | Homebrew | [`thebrowsercompany-dia`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/t/thebrowsercompany-dia.rb) | `1.62.2,93918` | GitHub Releases |
