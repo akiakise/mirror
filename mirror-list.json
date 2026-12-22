@@ -5,8 +5,8 @@
       "state": "9840c928fb28885c7522d1d5d142a24c297f0bc45f32a792b2766e66886ec8f3"
     },
     "chatgpt": {
-      "version": "26.1215.61830",
-      "state": "d92fb3e765183a70edd94193a1c8a0eda56db61d6590b930c7e6b8a5bc9ad86a"
+      "version": "26.1218.42203",
+      "state": "46418a40904321ed444da98147aec4cf03c3da303a2d53c7df7c9928c84bedd2"
     },
     "codex": {
       "version": "0.179.0",
@@ -17,8 +17,8 @@
       "state": "68b96f3746bf1605aa2ad520b39637dff04e9aa8124933c24bc97175def753d4"
     },
     "thebrowsercompany-dia": {
-      "version": "1.62.2,93918",
-      "state": "ee797445727972f625791c579a28b9fc9b0b42162b36e97864a4b8294506960b"
+      "version": "1.63.0,94068",
+      "state": "1a30ab98c1efdaa9c4e64ecec7812c57bd881da4bd5cba6bc1460d609ca34a22"
     }
   },
   "scoop": {
@@ -34,13 +34,13 @@
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13591",
-      "state": "4ee98c9c90db97748bbef30edf607ccb8cf1bf17f8dbf59324455f0a0dbe9f85"
+      "version": "b13633",
+      "state": "daf9f1055d2bff10ec581f417c6573fbee298080386c68d9908d9351237ab086"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13591",
-      "state": "2ad0bf20919e2bed378d637f0f94fd6fc124a3f9bb85048f0fb2a99ad69f527d"
+      "version": "b13633",
+      "state": "7ba9d9cc0a73d0e0fef9a8c47b408e91afcac3f9eb3735881e4fa99e4df2395f"
     }
   }
 }

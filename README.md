@@ -10,14 +10,14 @@
 | 类型 | 包 | 上游版本 | 下载来源 |
 | --- | --- | --- | --- |
 | Homebrew | [`claude-code`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/claude-code.rb) | `2.1.352` | GitHub Releases |
-| Homebrew | [`chatgpt`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/chatgpt.rb) | `26.1215.61830` | GitHub Releases |
+| Homebrew | [`chatgpt`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/chatgpt.rb) | `26.1218.42203` | GitHub Releases |
 | Homebrew | [`codex`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/c/codex.rb) | `0.179.0` | GitHub Releases |
 | Homebrew | [`visual-studio-code`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/v/visual-studio-code.rb) | `1.151.1` | GitHub Releases |
-| Homebrew | [`thebrowsercompany-dia`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/t/thebrowsercompany-dia.rb) | `1.62.2,93918` | GitHub Releases |
+| Homebrew | [`thebrowsercompany-dia`](https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/t/thebrowsercompany-dia.rb) | `1.63.0,94068` | GitHub Releases |
 | Scoop | [`chatgpt`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/chatgpt.json) | `26.1215.2850.0` | GitHub Releases |
 | Scoop | [`vscode`](https://github.com/ScoopInstaller/Extras/blob/master/bucket/vscode.json) | `1.151.1` | GitHub Releases |
-| Scoop | [`llama.cpp-cu13`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13.json) | `b13591` | GitHub Releases |
-| Scoop | [`llama.cpp-cu13-dll`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13-dll.json) | `b13591` | GitHub Releases |
+| Scoop | [`llama.cpp-cu13`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13.json) | `b13633` | GitHub Releases |
+| Scoop | [`llama.cpp-cu13-dll`](https://github.com/ScoopInstaller/Versions/blob/master/bucket/llama.cpp-cu13-dll.json) | `b13633` | GitHub Releases |
 <!-- mirror-catalog:end -->
 
 ## 安装
