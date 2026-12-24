@@ -3,6 +3,7 @@
 同步或清理任务有实际镜像操作时，每次运行记录一行。每次写入时保留最近 30 天的记录，按时间从新到旧排列。
 
 <!-- mirror-changelog:start -->
+- 2026-12-25T05:12:53+08:00 清理镜像：Scoop/llama.cpp-cu13-dll b13435、Scoop/llama.cpp-cu13-dll b13418、Scoop/llama.cpp-cu13 b13435、Scoop/llama.cpp-cu13 b13418、Scoop/chatgpt 26.1215.2850.0、Scoop/chatgpt 26.1212.5555.0、Homebrew/thebrowsercompany-dia 1.62.2,93918、Homebrew/codex 0.179.0、Homebrew/chatgpt 26.1215.22330、Scoop/llama.cpp-cu13-dll b13409、Scoop/llama.cpp-cu13 b13409
 - 2026-12-25T05:12:20+08:00 同步镜像：Scoop/llama.cpp-cu13 b13698、Scoop/llama.cpp-cu13-dll b13698
 - 2026-12-24T19:19:42+08:00 同步镜像：Scoop/chatgpt 26.1218.6710.0、Scoop/llama.cpp-cu13 b13678、Scoop/llama.cpp-cu13-dll b13678
 - 2026-12-24T05:11:19+08:00 清理镜像：Scoop/llama.cpp-cu13-dll b13385、Scoop/llama.cpp-cu13-dll b13361、Scoop/llama.cpp-cu13 b13385、Scoop/llama.cpp-cu13 b13361、Homebrew/thebrowsercompany-dia 1.62.1,93741、Homebrew/codex 0.178.0、Homebrew/chatgpt 26.1212.42035
