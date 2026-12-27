@@ -3,6 +3,7 @@
 同步或清理任务有实际镜像操作时，每次运行记录一行。每次写入时保留最近 30 天的记录，按时间从新到旧排列。
 
 <!-- mirror-changelog:start -->
+- 2026-12-28T04:31:30+08:00 清理镜像：Scoop/llama.cpp-cu13-dll b13559、Scoop/llama.cpp-cu13-dll b13548、Scoop/llama.cpp-cu13 b13559、Scoop/llama.cpp-cu13 b13548
 - 2026-12-28T04:31:16+08:00 同步镜像：Scoop/llama.cpp-cu13 b13733、Scoop/llama.cpp-cu13-dll b13733
 - 2026-12-27T19:01:51+08:00 同步镜像：Scoop/llama.cpp-cu13 b13728、Scoop/llama.cpp-cu13-dll b13728
 - 2026-12-27T04:00:44+08:00 清理镜像：Scoop/llama.cpp-cu13-dll b13526、Scoop/llama.cpp-cu13-dll b13514、Scoop/llama.cpp-cu13 b13526、Scoop/llama.cpp-cu13 b13514
