@@ -1,16 +1,16 @@
 {
-    "version": "b13721",
+    "version": "b13728",
     "description": "Inference of LLaMA model in pure C/C++ (CUDA 13 version)",
     "homepage": "https://llama.app",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/scoop-mirror-llama.cpp-cu13--b13721/llama-cpp-cu13-b13721-windows-x64-1ab73f4919e2be50-llama-b13721-bin-win-cuda-13.5-x64.zip#/llama-b13721-bin-win-cuda-13.5-x64.zip",
-            "hash": "1ab73f4919e2be50c0320828f8dac306c2c67a162072c9e6bbbc8a147ff14050"
+            "url": "https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/scoop-mirror-llama.cpp-cu13--b13728/llama-cpp-cu13-b13728-windows-x64-f1b0009dc3be1e39-llama-b13728-bin-win-cuda-13.5-x64.zip#/llama-b13728-bin-win-cuda-13.5-x64.zip",
+            "hash": "f1b0009dc3be1e39ed796b6167e9a4a15067715cc5d008fbee01216a6ec0bbe9"
         },
         "arm64": {
-            "url": "https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/scoop-mirror-llama.cpp-cu13--b13721/llama-cpp-cu13-b13721-windows-arm64-e62e92c6bef58c58-llama-b13721-bin-win-cuda-13.5-arm64.zip#/llama-b13721-bin-win-cuda-13.5-arm64.zip",
-            "hash": "e62e92c6bef58c5806063f137aa28802a3ed6b36aa7b8b59666b3dbecece49c9"
+            "url": "https://gh-proxy.com/https://github.com/akiakise/mirror/releases/download/scoop-mirror-llama.cpp-cu13--b13728/llama-cpp-cu13-b13728-windows-arm64-bbcfa8de02adbca2-llama-b13728-bin-win-cuda-13.5-arm64.zip#/llama-b13728-bin-win-cuda-13.5-arm64.zip",
+            "hash": "bbcfa8de02adbca290f5ae047c92e2d12da481cc7a111b217ece6cf524f85266"
         }
     },
     "bin": [
