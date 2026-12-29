@@ -5,8 +5,8 @@
       "state": "9840c928fb28885c7522d1d5d142a24c297f0bc45f32a792b2766e66886ec8f3"
     },
     "chatgpt": {
-      "version": "26.1218.51550",
-      "state": "5fd4780225308698690bb16720694f5636571b45fcb7ec5bb3bea0b84c43c99c"
+      "version": "26.1218.102019",
+      "state": "b199240ccf73450913cb5088fb3561abf0fa10ed21727abe375bf0a2a379f772"
     },
     "codex": {
       "version": "0.180.0",
@@ -34,13 +34,13 @@
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13743",
-      "state": "4258d2023333712b28d4366352c43f85586bca4a4ded35353e92179f141b64ea"
+      "version": "b13759",
+      "state": "80283b8e4256fbf73a051f01486f39f6b35c1234078979f0b4ecd3774861263b"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13743",
-      "state": "d5c0058d3ddf445eb904080b5241af264b92373c8cade46f09d76f8de6896a9e"
+      "version": "b13759",
+      "state": "79130c72b9d5de0b29c98788b774f5cfc8caa22c187a684b5a79023116a47d8e"
     }
   }
 }
