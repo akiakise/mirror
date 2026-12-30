@@ -34,13 +34,13 @@
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13800",
-      "state": "36b562d85fd3d693cedf423cba5b6ad74e5e1ce69d28bd6cb74d00ea593542ff"
+      "version": "b13810",
+      "state": "161ac5277223880197fa4fe49129c5b205cc3e66393b52588fdc37e51a29742e"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13800",
-      "state": "782d383a70c745d525c267b6baec508ca072abfde9ebc14037d6a89f79a0efb1"
+      "version": "b13810",
+      "state": "eb6ae2e348d0de65f71b28d2366493cef818953b3be52fd3db0fdcab474c2fa9"
     }
   }
 }
