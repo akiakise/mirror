@@ -5,8 +5,8 @@
       "state": "9840c928fb28885c7522d1d5d142a24c297f0bc45f32a792b2766e66886ec8f3"
     },
     "chatgpt": {
-      "version": "26.1218.102019",
-      "state": "b199240ccf73450913cb5088fb3561abf0fa10ed21727abe375bf0a2a379f772"
+      "version": "26.1218.151242",
+      "state": "c195ea348c22905c524049d90c1e11059427cef2a483883c3272a068c8002b9e"
     },
     "codex": {
       "version": "0.180.0",
@@ -24,8 +24,8 @@
   "scoop": {
     "chatgpt": {
       "bucket": "extras",
-      "version": "26.1218.14179.0",
-      "state": "d795858670b191a198270981ad6c407e42749b8d013129044dbff76efdb27bd8"
+      "version": "26.1218.20922.0",
+      "state": "b8478ccc8bc42aa441b53cffc95682240222a3bf0783cf15d0ddf4313a06a218"
     },
     "vscode": {
       "bucket": "extras",
@@ -34,13 +34,13 @@
     },
     "llama.cpp-cu13": {
       "bucket": "versions",
-      "version": "b13880",
-      "state": "85f4f6c7a96be6d86e8f38b3ce0ba167f905ff4b64007ff8bc3ad801fb9954c4"
+      "version": "b13895",
+      "state": "35f3e270c10be570f6cb7b3a5f9af7e1df5d0abd68740273c8500c9a398fe31d"
     },
     "llama.cpp-cu13-dll": {
       "bucket": "versions",
-      "version": "b13880",
-      "state": "dcfbc034a65c27e251141e9a5a7737dc3b0869e2ba23c92f117fdd31b398e59e"
+      "version": "b13895",
+      "state": "23ed1d6ad43cef80b22e0805de316c12b502cd8dcbef7d9849c3db0fc7bde0ec"
     }
   }
 }
